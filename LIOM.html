@@ -1,0 +1,1968 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hardik Sharma · 8thD · ∞ GOD MODE ∞</title>
+    <style>
+        /* ================= GLOBAL / RESET ================= */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #000;
+            overflow-x: hidden;
+            color: #fff;
+            line-height: 1.6;
+        }
+        #galaxyCanvas {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+        }
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 18px 60px;
+            background: rgba(10, 10, 30, 0.4);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            z-index: 1000;
+            transition: all 0.4s ease;
+        }
+        header.scrolled {
+            padding: 12px 60px;
+            background: rgba(10, 10, 30, 0.85);
+        }
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #00fff0 0%, #7b2cbf 50%, #ff006e 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -1px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        .logo:hover {
+            transform: scale(1.05);
+        }
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 35px;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: rgba(255, 255, 255, 0.8);
+            font-weight: 500;
+            font-size: 15px;
+            padding: 8px 0;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #00fff0, #7b2cbf);
+            transition: width 0.3s ease;
+        }
+        .nav-links a:hover {
+            color: #fff;
+        }
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        .lang-switch {
+            display: flex;
+            align-items: center;
+            margin-left: 30px;
+        }
+        .lang-switch select {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: #fff;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            cursor: pointer;
+            outline: none;
+        }
+        .lang-switch select option {
+            background: #1a1a2e;
+        }
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            padding: 0 20px;
+        }
+        .hero-content {
+            animation: fadeInUp 1s ease-out;
+        }
+        .hero h1 {
+            font-size: 64px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            letter-spacing: -2px;
+            line-height: 1.1;
+            animation: gradientPulse 3s infinite alternate;
+        }
+        .hero h1 span {
+            background: linear-gradient(135deg, #00fff0 0%, #7b2cbf 50%, #ff006e 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            padding: 0 8px;
+            animation: glowPulse 2s infinite;
+        }
+        .hero p {
+            font-size: 22px;
+            color: rgba(255, 255, 255, 0.7);
+            font-weight: 400;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+            animation: fadeInUp 1.2s ease-out;
+        }
+        .angle-hero-tag {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 10px 24px;
+            background: rgba(0, 255, 240, 0.1);
+            border: 1px solid rgba(0, 255, 240, 0.3);
+            border-radius: 40px;
+            color: #00fff0;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            margin-bottom: 25px;
+            animation: slideInLeft 1.4s ease-out;
+        }
+        .angle-hero-tag:hover {
+            background: rgba(0, 255, 240, 0.25);
+            border-color: #00fff0;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 255, 240, 0.3);
+        }
+        .india-clock {
+            font-size: 28px;
+            font-weight: 600;
+            margin: 20px 0 15px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(8px);
+            display: inline-block;
+            padding: 12px 30px;
+            border-radius: 60px;
+            border: 1px solid rgba(255, 215, 0, 0.4);
+            color: #ffd700;
+            letter-spacing: 2px;
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.2);
+            animation: slideInRight 1.4s ease-out;
+        }
+        .india-clock span {
+            font-size: 16px;
+            margin-left: 10px;
+            color: rgba(255,255,255,0.7);
+        }
+        .btn {
+            display: inline-block;
+            padding: 16px 40px;
+            background: linear-gradient(135deg, #00fff0 0%, #7b2cbf 100%);
+            color: #000;
+            font-weight: 700;
+            font-size: 16px;
+            border-radius: 50px;
+            text-decoration: none;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 10px 40px rgba(0, 255, 240, 0.3);
+            border: none;
+            cursor: pointer;
+            animation: fadeInUp 1.6s ease-out;
+        }
+        .btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 20px 60px rgba(0, 255, 240, 0.5);
+        }
+        @keyframes gradientPulse {
+            0% { filter: brightness(1); }
+            100% { filter: brightness(1.2); text-shadow: 0 0 20px rgba(0,255,240,0.5); }
+        }
+        @keyframes glowPulse {
+            0% { text-shadow: 0 0 10px rgba(0,255,240,0.5); }
+            50% { text-shadow: 0 0 30px rgba(123,44,191,0.8); }
+            100% { text-shadow: 0 0 10px rgba(255,0,110,0.5); }
+        }
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        .section {
+            padding: 120px 60px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .section h2 {
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #fff 0%, #a8a8a8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .section > p {
+            font-size: 18px;
+            color: rgba(255, 255, 255, 0.7);
+            max-width: 600px;
+            margin: 0 auto 50px;
+        }
+        .section-divider {
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, #00fff0, #7b2cbf);
+            margin: 0 auto 40px;
+            border-radius: 2px;
+        }
+        .about-content {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 24px;
+            padding: 50px;
+            max-width: 900px;
+            margin: 0 auto;
+            transition: all 0.4s ease;
+            text-align: left;
+        }
+        .about-content:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(0, 255, 240, 0.2);
+            transform: translateY(-5px);
+        }
+        .about-content p {
+            font-size: 18px;
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+        .about-content ul {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 25px;
+        }
+        .about-content li {
+            background: rgba(0,255,240,0.1);
+            padding: 8px 20px;
+            border-radius: 40px;
+            border: 1px solid rgba(0,255,240,0.3);
+            color: #00fff0;
+            font-weight: 500;
+        }
+        .skills-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        a.skill {
+            text-decoration: none;
+            display: inline-block;
+            padding: 16px 32px;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 50px;
+            color: #fff;
+            font-weight: 600;
+            font-size: 15px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        a.skill::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #00fff0, #7b2cbf);
+            width: var(--proficiency, 80%);
+            transition: width 0.6s ease;
+        }
+        a.skill:hover {
+            background: linear-gradient(135deg, rgba(0, 255, 240, 0.2) 0%, rgba(123, 44, 191, 0.2) 100%);
+            border-color: rgba(0, 255, 240, 0.4);
+            transform: translateY(-8px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(0, 255, 240, 0.2);
+        }
+        .projects-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .project-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 40px 30px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #00fff0, #7b2cbf, #ff006e);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+        .project-card:hover::before {
+            transform: scaleX(1);
+        }
+        .project-card:hover {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(0, 255, 240, 0.2);
+            transform: translateY(-15px);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+        }
+        .project-card h3 {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+        .project-card p {
+            font-size: 15px;
+            color: rgba(255, 255, 255, 0.6);
+            line-height: 1.6;
+            margin-bottom: 15px;
+            flex: 1;
+        }
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 15px;
+        }
+        .tech-tag {
+            padding: 5px 12px;
+            background: rgba(0, 255, 240, 0.1);
+            border-radius: 20px;
+            font-size: 12px;
+            color: #00fff0;
+            font-weight: 500;
+        }
+        .project-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, rgba(0, 255, 240, 0.2) 0%, rgba(123, 44, 191, 0.2) 100%);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 25px;
+            font-size: 28px;
+        }
+        .project-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .project-links a,
+        .project-links button {
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            color: #fff;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            cursor: pointer;
+        }
+        .project-links a:hover,
+        .project-links button:hover {
+            background: rgba(0, 255, 240, 0.2);
+            border-color: rgba(0, 255, 240, 0.4);
+        }
+        .fun-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+        .fun-container .project-card {
+            width: 300px;
+            margin: 0;
+        }
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 2000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .modal-overlay.active {
+            display: flex;
+        }
+        .modal-content {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            border-radius: 24px;
+            padding: 40px;
+            max-width: 600px;
+            width: 100%;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            animation: modalIn 0.3s ease;
+        }
+        @keyframes modalIn {
+            from { opacity: 0; transform: scale(0.9) translateY(20px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            background: none;
+            border: none;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 28px;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+        .modal-close:hover {
+            color: #fff;
+        }
+        .angle-button {
+            position: fixed;
+            bottom: 25px;
+            left: 25px;
+            background: linear-gradient(145deg, #0e1a2b, #1a1f35);
+            border: 1.5px solid rgba(0, 255, 240, 0.5);
+            backdrop-filter: blur(12px);
+            padding: 14px 24px;
+            border-radius: 60px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #00fff0;
+            font-weight: 700;
+            font-size: 16px;
+            letter-spacing: 0.5px;
+            box-shadow: 0 10px 30px rgba(0, 255, 240, 0.2);
+            cursor: pointer;
+            z-index: 1500;
+            transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid rgba(0, 255, 240, 0.6);
+        }
+        .angle-button:hover {
+            transform: scale(1.08) translateY(-5px);
+            background: linear-gradient(145deg, #1a1f35, #0e1a2b);
+            border-color: #00fff0;
+            box-shadow: 0 18px 40px rgba(0, 255, 240, 0.4);
+            color: #fff;
+        }
+        .angle-app {
+            display: flex;
+            flex-direction: column;
+            height: 460px;
+            max-height: 70vh;
+        }
+        .angle-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        .angle-header h3 {
+            font-size: 24px;
+            background: linear-gradient(135deg, #00fff0 0%, #7b2cbf 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 0;
+        }
+        .angle-clear-btn {
+            background: none;
+            border: none;
+            color: #00fff0;
+            cursor: pointer;
+            font-size: 18px;
+            margin-left: auto;
+            transition: transform 0.2s;
+        }
+        .angle-clear-btn:hover {
+            transform: scale(1.2);
+        }
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            background: #00ff99;
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 0 10px #00ff99;
+            animation: pulse 1.5s infinite;
+        }
+        @keyframes pulse {
+            0% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.6; transform: scale(1.1); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+        .angle-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding-right: 8px;
+            margin-bottom: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            scroll-behavior: smooth;
+        }
+        .angle-message {
+            display: flex;
+            max-width: 85%;
+            animation: fadeInUp 0.2s ease;
+        }
+        .angle-message.user {
+            align-self: flex-end;
+        }
+        .angle-message.angle {
+            align-self: flex-start;
+        }
+        .message-bubble {
+            padding: 12px 16px;
+            border-radius: 18px;
+            font-size: 14px;
+            line-height: 1.5;
+            word-break: break-word;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #fff;
+        }
+        .angle-message.user .message-bubble {
+            background: linear-gradient(135deg, rgba(0, 255, 240, 0.2), rgba(123, 44, 191, 0.2));
+            border-color: rgba(0, 255, 240, 0.3);
+            border-bottom-right-radius: 4px;
+        }
+        .angle-message.angle .message-bubble {
+            background: rgba(20, 20, 50, 0.7);
+            backdrop-filter: blur(5px);
+            border-color: rgba(123, 44, 191, 0.3);
+            border-bottom-left-radius: 4px;
+        }
+        .typing-indicator {
+            display: flex;
+            gap: 4px;
+            padding: 12px 16px;
+            background: rgba(20, 20, 50, 0.7);
+            border-radius: 18px;
+            border-bottom-left-radius: 4px;
+            width: fit-content;
+        }
+        .typing-indicator span {
+            width: 6px;
+            height: 6px;
+            background: #00fff0;
+            border-radius: 50%;
+            display: inline-block;
+            animation: typingBounce 1.2s infinite ease-in-out;
+        }
+        .typing-indicator span:nth-child(1) { animation-delay: 0s; }
+        .typing-indicator span:nth-child(2) { animation-delay: 0.2s; }
+        .typing-indicator span:nth-child(3) { animation-delay: 0.4s; }
+        @keyframes typingBounce {
+            0%, 60%, 100% { transform: translateY(0); opacity: 0.6; }
+            30% { transform: translateY(-6px); opacity: 1; }
+        }
+        .angle-suggestions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 18px;
+        }
+        .angle-suggestion-chip {
+            padding: 8px 16px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 30px;
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.8);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .angle-suggestion-chip:hover {
+            background: rgba(0, 255, 240, 0.15);
+            border-color: #00fff0;
+            color: #fff;
+        }
+        .angle-input-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 5px;
+        }
+        .angle-input {
+            flex: 1;
+            padding: 14px 18px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 40px;
+            background: rgba(255, 255, 255, 0.05);
+            color: #fff;
+            font-size: 14px;
+            outline: none;
+        }
+        .angle-input:focus {
+            border-color: rgba(0, 255, 240, 0.6);
+            background: rgba(255, 255, 255, 0.08);
+        }
+        .angle-btn {
+            padding: 14px 26px;
+            background: linear-gradient(135deg, #00fff0 0%, #7b2cbf 100%);
+            border: none;
+            border-radius: 40px;
+            color: #000;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+        .angle-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 255, 240, 0.3);
+        }
+        .weather-input-group, .todo-input-group, .student-input-group, .notes-input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+        .weather-input, .todo-input, .student-input, .notes-input, .world-clock-search {
+            flex: 1;
+            padding: 14px 18px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            color: #fff;
+            font-size: 15px;
+            outline: none;
+        }
+        .weather-input:focus, .todo-input:focus, .student-input:focus, .notes-input:focus, .world-clock-search:focus {
+            border-color: rgba(0, 255, 240, 0.5);
+            background: rgba(255, 255, 255, 0.08);
+        }
+        .weather-btn, .todo-btn, .student-btn, .notes-btn, .world-clock-btn {
+            padding: 14px 24px;
+            background: linear-gradient(135deg, #00fff0 0%, #7b2cbf 100%);
+            border: none;
+            border-radius: 12px;
+            color: #000;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+        .weather-btn:hover, .todo-btn:hover, .student-btn:hover, .notes-btn:hover, .world-clock-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 255, 240, 0.3);
+        }
+        .weather-result, .mentor-result {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 16px;
+            padding: 25px;
+            text-align: center;
+            min-height: 120px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        .weather-result.empty, .mentor-result.empty {
+            color: rgba(255, 255, 255, 0.4);
+        }
+        .student-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            color: #fff;
+            font-size: 14px;
+        }
+        .student-table th {
+            text-align: left;
+            padding: 12px 8px;
+            background: rgba(0, 255, 240, 0.1);
+            color: #00fff0;
+            font-weight: 600;
+        }
+        .student-table td {
+            padding: 10px 8px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .delete-btn {
+            background: rgba(255, 0, 110, 0.2);
+            border: 1px solid rgba(255, 0, 110, 0.4);
+            color: #ff006e;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .delete-btn:hover {
+            background: rgba(255, 0, 110, 0.4);
+            border-color: #ff006e;
+            color: #fff;
+        }
+        .todo-list, .notes-list {
+            list-style: none;
+            margin-top: 10px;
+            max-height: 280px;
+            overflow-y: auto;
+        }
+        .todo-item, .note-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 12px;
+            padding: 12px 16px;
+            margin-bottom: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .todo-text {
+            font-size: 15px;
+            color: #fff;
+            word-break: break-word;
+            flex: 1;
+        }
+        .todo-text.completed {
+            text-decoration: line-through;
+            color: rgba(255, 255, 255, 0.4);
+        }
+        .todo-actions {
+            display: flex;
+            gap: 8px;
+        }
+        .todo-complete, .todo-delete, .note-delete {
+            background: none;
+            border: none;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 18px;
+            cursor: pointer;
+            padding: 4px;
+        }
+        .todo-complete:hover { color: #00fff0; }
+        .todo-delete:hover, .note-delete:hover { color: #ff006e; }
+        .world-clock-suggestions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 20px 0 10px;
+            justify-content: center;
+        }
+        .world-clock-suggestion-chip {
+            padding: 8px 16px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 30px;
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.8);
+            cursor: pointer;
+        }
+        .world-clock-suggestion-chip:hover {
+            background: rgba(0, 255, 240, 0.15);
+            border-color: #00fff0;
+            color: #fff;
+        }
+        .contact-wrapper {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .input-row {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .input-row .input-group {
+            flex: 1 1 200px;
+        }
+        .input-group {
+            position: relative;
+        }
+        .input-error {
+            color: #ff006e;
+            font-size: 13px;
+            margin-top: 5px;
+            text-align: left;
+            display: none;
+        }
+        .input-group.error input,
+        .input-group.error textarea {
+            border-color: #ff006e;
+        }
+        .input-group.error .input-error {
+            display: block;
+        }
+        input, textarea, select {
+            width: 100%;
+            padding: 18px 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            color: #fff;
+            font-size: 15px;
+            font-family: inherit;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+        input:focus, textarea:focus, select:focus {
+            border-color: rgba(0, 255, 240, 0.5);
+            background: rgba(255, 255, 255, 0.06);
+            box-shadow: 0 0 30px rgba(0, 255, 240, 0.1);
+        }
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: rgba(255,255,255,0.8);
+        }
+        .checkbox-group input {
+            width: auto;
+        }
+        .recent-messages {
+            margin-top: 30px;
+            text-align: left;
+            background: rgba(255,255,255,0.02);
+            border-radius: 16px;
+            padding: 20px;
+        }
+        .recent-messages h4 {
+            color: #00fff0;
+            margin-bottom: 15px;
+        }
+        .recent-messages ul {
+            list-style: none;
+            max-height: 150px;
+            overflow-y: auto;
+        }
+        .recent-messages li {
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            font-size: 13px;
+            display: flex;
+            justify-content: space-between;
+        }
+        .recent-messages button {
+            background: none;
+            border: none;
+            color: #ff006e;
+            cursor: pointer;
+            font-size: 12px;
+        }
+        .clear-msgs-btn {
+            margin-top: 10px;
+            background: rgba(255,0,110,0.2);
+            border: 1px solid #ff006e;
+            color: #ff006e;
+            padding: 6px 12px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+        button[type="submit"] {
+            padding: 18px 40px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #00fff0 0%, #7b2cbf 100%);
+            color: #000;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        button[type="submit"]:hover:not(:disabled) {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0, 255, 240, 0.4);
+        }
+        .spinner {
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(0, 0, 0, 0.3);
+            border-top-color: #000;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        .notification {
+            position: fixed;
+            top: 100px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-20px);
+            padding: 16px 32px;
+            border-radius: 12px;
+            font-weight: 600;
+            z-index: 10000;
+            opacity: 0;
+            transition: all 0.4s ease;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+        .notification.success {
+            background: linear-gradient(135deg, #00fff0 0%, #7b2cbf 100%);
+            color: #000;
+        }
+        .notification.error {
+            background: linear-gradient(135deg, #ff006e 0%, #7b2cbf 100%);
+            color: #fff;
+        }
+        .notification.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+        .demo-badge {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            padding: 8px 18px;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 40px;
+            font-size: 13px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            z-index: 100;
+            border: 1px solid rgba(0, 255, 240, 0.3);
+            color: #00fff0;
+        }
+        .demo-badge i {
+            font-style: normal;
+            color: #fff;
+            background: #00fff0;
+            padding: 2px 8px;
+            border-radius: 20px;
+            font-size: 11px;
+            color: #000;
+            font-weight: 700;
+        }
+        footer {
+            padding: 40px 20px;
+            text-align: center;
+            background: rgba(0, 0, 0, 0.5);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            position: relative;
+            z-index: 1;
+        }
+        footer p {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 14px;
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .god-mode-toggle {
+            position: fixed;
+            bottom: 90px;
+            right: 20px;
+            background: linear-gradient(145deg, #ffd700, #ffaa00);
+            border: 2px solid rgba(255, 215, 0, 0.7);
+            color: #000;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 10000;
+            cursor: pointer;
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+        .god-mode-toggle:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 60px rgba(255, 215, 0, 0.9);
+        }
+        body.god-mode .god-mode-toggle {
+            background: linear-gradient(145deg, #ffaa00, #ff8c00);
+            border-color: #ffd700;
+            box-shadow: 0 0 50px #ffd700;
+        }
+        .god-console {
+            position: fixed;
+            bottom: 150px;
+            right: 20px;
+            width: 340px;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(20px);
+            border: 2px solid #ffd700;
+            border-radius: 20px;
+            padding: 20px;
+            z-index: 10001;
+            color: #ffd700;
+            box-shadow: 0 0 50px rgba(255, 215, 0, 0.3);
+            display: none;
+        }
+        body.god-mode .god-console {
+            display: block;
+        }
+        .god-console-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            font-weight: 800;
+            border-bottom: 1px solid #ffd700;
+            padding-bottom: 10px;
+        }
+        .god-command-input {
+            width: 100%;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid #ffd700;
+            border-radius: 12px;
+            color: #fff;
+            margin-bottom: 15px;
+        }
+        .god-command-input:focus {
+            outline: none;
+            border-color: #ffaa00;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+        }
+        .god-console-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        .god-btn {
+            padding: 8px 16px;
+            background: rgba(255, 215, 0, 0.2);
+            border: 1px solid #ffd700;
+            border-radius: 30px;
+            color: #ffd700;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .god-btn:hover {
+            background: #ffd700;
+            color: #000;
+        }
+        .super-god-buttons {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px dashed #ffaa00;
+            display: none;
+        }
+        body.super-god-mode .super-god-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .super-god-btn {
+            padding: 8px 14px;
+            background: linear-gradient(145deg, #ff8c00, #ff00ff);
+            border: 1px solid #ffd700;
+            border-radius: 30px;
+            color: #fff;
+            font-size: 11px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+        .super-god-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px magenta;
+        }
+        .god-log {
+            margin-top: 15px;
+            max-height: 150px;
+            overflow-y: auto;
+            font-size: 12px;
+            color: #aaa;
+            border-top: 1px solid rgba(255, 215, 0, 0.3);
+            padding-top: 10px;
+        }
+        .god-log-entry {
+            color: #ffd700;
+            margin-bottom: 4px;
+        }
+        .mode-switches-panel {
+            position: fixed;
+            top: 80px;
+            left: 20px;
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 16px;
+            padding: 15px;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+        }
+        .mode-switch {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 10px 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .mode-switch:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        .mode-switch-label {
+            font-size: 13px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .mode-switch.god .mode-switch-label { color: #ffd700; }
+        .mode-switch.super-god .mode-switch-label { color: #ff00ff; }
+        .toggle-switch {
+            width: 50px;
+            height: 26px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 13px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        .toggle-switch::after {
+            content: '';
+            position: absolute;
+            width: 22px;
+            height: 22px;
+            background: #fff;
+            border-radius: 50%;
+            top: 2px;
+            left: 2px;
+            transition: all 0.3s ease;
+        }
+        .mode-switch.god.active .toggle-switch {
+            background: #ffd700;
+        }
+        .mode-switch.god.active .toggle-switch::after {
+            left: 26px;
+            background: #000;
+        }
+        .mode-switch.super-god.active .toggle-switch {
+            background: linear-gradient(145deg, #ff00ff, #ff8c00);
+        }
+        .mode-switch.super-god.active .toggle-switch::after {
+            left: 26px;
+            background: #fff;
+        }
+        .mode-switch.super-god {
+            opacity: 0.5;
+            pointer-events: none;
+        }
+        body.god-mode .mode-switch.super-god {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .super-indicator {
+            position: fixed;
+            top: 80px;
+            right: 20px;
+            background: linear-gradient(145deg, gold, magenta);
+            color: #000;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-weight: 800;
+            z-index: 10002;
+            border: 2px solid white;
+            box-shadow: 0 0 30px magenta;
+            display: none;
+            pointer-events: none;
+            animation: pulse 1s infinite;
+        }
+        body.super-god-mode .super-indicator {
+            display: block;
+        }
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 40px; }
+            .section { padding: 80px 25px; }
+        }
+    </style>
+</head>
+<body>
+    <canvas id="galaxyCanvas"></canvas>
+    <header id="navbar">
+        <nav class="navbar">
+            <div class="logo">Hardik ∞ 8thD</div>
+            <ul class="nav-links">
+                <li><a href="#home" data-i18n="nav.home">Home</a></li>
+                <li><a href="#about" data-i18n="nav.about">About</a></li>
+                <li><a href="#skills" data-i18n="nav.skills">Skills</a></li>
+                <li><a href="#projects" data-i18n="nav.projects">Projects</a></li>
+                <li><a href="#fun" data-i18n="nav.fun">Fun</a></li>
+                <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+            </ul>
+            <div class="lang-switch">
+                <select id="langSelect" onchange="changeLanguage(this.value)">
+                    <option value="en">🇬🇧 English</option>
+                    <option value="hi">🇮🇳 हिन्दी</option>
+                </select>
+            </div>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1 data-i18n="hero.title">Hello, I'm <span>Hardik Sharma</span> (8thD)</h1>
+            <p data-i18n="hero.subtitle">Computer Science Student · Web Artisan · AI Guide Angle · <span style="color:#ffd700;">GOD MODE</span> · <span style="color:magenta;">SUPER GOD</span></p>
+            <div class="india-clock" id="indiaClock">🇮🇳 Loading IST...</div>
+            <div class="angle-hero-tag" onclick="openAngleModal()" data-i18n="hero.angleTag">✦ Meet Angle, your divine AI assistant ✦</div>
+            <br>
+            <a href="#contact" class="btn" data-i18n="hero.contactBtn">Contact Me</a>
+        </div>
+    </section>
+
+    <section id="about" class="section">
+        <h2 class="fade-in" data-i18n="about.title">About Me</h2>
+        <div class="section-divider fade-in"></div>
+        <div class="about-content fade-in">
+            <p><strong>Hardik Sharma</strong> is a computer science student, dreamer, and code artist — the sole creator of <strong>8thD</strong>. Founded in 2025, my mission is to blend the infinite creativity of the universe with the precision of modern web technologies. Every pixel, every interaction, is designed to feel like a journey through the stars.</p>
+            <p>I believe that software should inspire awe. That's why my projects are not just functional — they're experiences. From real-time collaboration tools to AI‑powered mentors, I build with a sense of wonder. My philosophy: <em>"Code is the canvas, the cosmos is the limit."</em></p>
+            <p>I'm constantly learning, experimenting, and pushing boundaries. My expertise spans frontend artistry, backend architecture, AI integration, and even cosmic gamification. When you work with me, you're not just getting code — you're getting a constellation of ideas brought to life.</p>
+            <ul>
+                <li>✨ 10+ cosmic projects launched</li>
+                <li>🚀 5000+ hours of coding</li>
+                <li>🌌 24/7 creative flow state</li>
+                <li>🧑‍🚀 Passion‑driven development</li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="skills" class="section">
+        <h2 class="fade-in" data-i18n="skills.title">My Skills</h2>
+        <div class="section-divider fade-in"></div>
+        <p class="fade-in" data-i18n="skills.subtitle">Technologies I wield — click to learn more 🔗</p>
+        <div class="skills-container" id="skillsContainer"></div>
+    </section>
+
+    <section id="projects" class="section">
+        <h2 class="fade-in" data-i18n="projects.title">My Projects</h2>
+        <div class="section-divider fade-in"></div>
+        <p class="fade-in" data-i18n="projects.subtitle">Showcase of my latest work — ask Angle for details!</p>
+        <div class="projects-container" id="projectsContainer"></div>
+    </section>
+
+    <section id="fun" class="section">
+        <h2 class="fade-in" data-i18n="fun.title">Fun & Entertainment</h2>
+        <div class="section-divider fade-in"></div>
+        <p class="fade-in" data-i18n="fun.subtitle">Take a break! Explore games, Hindi dubbed anime, and streaming platforms.</p>
+        <div class="fun-container">
+            <div class="project-card"><div class="project-icon">🎮</div><h3 data-i18n="fun.games.title">Game Show</h3><p data-i18n="fun.games.desc">Play thousands of free online games. Instant fun, no downloads.</p><div class="project-links"><a href="https://poki.com/" target="_blank" rel="noopener noreferrer" data-i18n="fun.games.link1">Play on Poki →</a><a href="https://ankergames.net/" target="_blank" rel="noopener noreferrer" data-i18n="fun.games.link2">Anker Games →</a></div></div>
+            <div class="project-card"><div class="project-icon">📺</div><h3 data-i18n="fun.anime.title">Hindi Dubbed Anime</h3><p data-i18n="fun.anime.desc">Watch anime in Hindi. Two popular platforms:</p><div class="project-links"><a href="https://animedekho.app/home/" target="_blank" rel="noopener noreferrer">AnimeDekho</a><a href="https://animehub.ac/animehub.to" target="_blank" rel="noopener noreferrer">AnimeHub</a></div></div>
+            <div class="project-card"><div class="project-icon">🎬</div><h3 data-i18n="fun.movies.title">Movies & Subscription</h3><p data-i18n="fun.movies.desc">Stream movies and TV shows. Check available platforms.</p><div class="project-links"><a href="https://tmovie.tv/platforms" target="_blank" rel="noopener noreferrer" data-i18n="fun.movies.link1">Watch on TMOvie →</a><a href="https://net22.cc/home" target="_blank" rel="noopener noreferrer" data-i18n="fun.movies.link2">Net22 →</a></div></div>
+            <div class="project-card" id="premiumCard"><div class="project-icon">👑</div><h3 data-i18n="fun.premium.title">Premium Zone</h3><p id="premiumDesc" data-i18n="fun.premium.desc">🔒 Exclusive tools – admin only or ₹10 unlock.</p><div class="project-links" id="premiumLinks"><button onclick="openAuthModal()" data-i18n="fun.premium.loginBtn">Login / Signup</button><button onclick="payTenRupees()" id="payBtn" data-i18n="fun.premium.payBtn">Pay ₹10</button></div><div id="premiumContent" style="display:none; margin-top:15px;"><h4 style="color:#ffd700;" data-i18n="fun.premium.unlockedTitle">🔓 Super Secret Tool</h4><p data-i18n="fun.premium.unlockedDesc">This is a premium feature. Enjoy! (Admin or paid user)</p><button onclick="logout()" class="logout-btn" style="margin-top:10px;" data-i18n="fun.premium.logout">Logout</button></div></div>
+        </div>
+    </section>
+
+    <section id="contact" class="section">
+        <h2 class="fade-in" data-i18n="contact.title">Get In Touch</h2>
+        <div class="section-divider fade-in"></div>
+        <p class="fade-in" data-i18n="contact.subtitle">Have a project in mind? Let's talk.</p>
+        <div class="contact-wrapper fade-in">
+            <form id="contactForm">
+                <div class="input-row">
+                    <div class="input-group"><input type="text" id="name" name="name" placeholder="Your Name" required><span class="input-error" data-i18n="contact.errorName">Please enter your name</span></div>
+                    <div class="input-group"><input type="text" id="phone" name="phone" placeholder="Phone (optional)"></div>
+                </div>
+                <div class="input-row">
+                    <div class="input-group"><input type="email" id="email" name="email" placeholder="Your Email" required><span class="input-error" data-i18n="contact.errorEmail">Please enter a valid email</span></div>
+                    <div class="input-group"><input type="text" id="subject" name="subject" placeholder="Subject" required><span class="input-error">Subject is required</span></div>
+                </div>
+                <div class="input-group"><textarea id="message" name="message" placeholder="Your Message" required></textarea><span class="input-error" data-i18n="contact.errorMessage">Message must be at least 10 characters</span></div>
+                <div class="checkbox-group"><input type="checkbox" id="sendCopy" name="sendCopy" checked><label for="sendCopy">Send a copy to myself</label></div>
+                <button type="submit" id="submitBtn" data-i18n="contact.sendBtn">Send Message</button>
+            </form>
+            <div class="recent-messages"><h4>📬 Recent messages (saved locally)</h4><ul id="recentMessagesList"></ul><button class="clear-msgs-btn" onclick="clearRecentMessages()">Clear all</button></div>
+        </div>
+    </section>
+
+    <footer>
+        <p data-i18n="footer.text">&copy; 2026 Hardik Sharma · 8thD · Celestial Code · Assisted by Angle AI · <span style="color:#ffd700;">GOD ACTIVE?</span> · <span style="color:magenta;">SUPER GOD?</span></p>
+    </footer>
+
+    <div class="demo-badge"><span>⚡</span> STATIC DEMO <i>GOD READY</i></div>
+    <div class="user-status" id="userStatus"><span id="userStatusText"></span><span class="logout-btn" onclick="logout()" data-i18n="user.logout">Logout</span></div>
+
+    <div class="mode-switches-panel">
+        <div class="mode-switch god" id="godModeSwitch" onclick="toggleGodModeFromSwitch()"><span class="mode-switch-label">⚡ God Mode</span><div class="toggle-switch"></div></div>
+        <div class="mode-switch super-god" id="superGodModeSwitch" onclick="toggleSuperGodModeFromSwitch()"><span class="mode-switch-label">🕉️ Super God</span><div class="toggle-switch"></div></div>
+    </div>
+    <div class="super-indicator">🕉️ SUPER GOD ACTIVE 🕉️</div>
+    <div class="god-mode-toggle" id="godModeToggle" onclick="toggleGodMode()"><span style="font-size:20px;">⚡</span> ACTIVATE GOD MODE</div>
+    <div class="god-console" id="godConsole"><div class="god-console-header"><span><span style="color:#ffd700;">🕉️</span> DIVINE CONSOLE</span><div class="god-console-controls"><button class="god-console-btn" onclick="minimizeGodConsole()">−</button><button class="god-console-btn" onclick="closeGodConsole()">×</button></div></div><div class="god-console-content"><input type="text" id="godCommand" class="god-command-input" placeholder="Enter god command... (help)" onkeypress="if(event.key==='Enter') executeGodCommand()"><div class="god-console-buttons"><button class="god-btn" onclick="generate100Students()">👥 +100 Students</button><button class="god-btn" onclick="generate50Todos()">✅ +50 Tasks</button><button class="god-btn" onclick="generate20Notes()">📝 +20 Notes</button><button class="god-btn" onclick="resetAllData()">💣 RESET ALL</button><button class="god-btn" onclick="godBlessWeather()">🌦️ Divine Weather</button><button class="god-btn" onclick="toggleSuperGodMode()" style="background:linear-gradient(145deg,gold, magenta); color:#000; border-color:white;">⬆️ ASCEND TO SUPER GOD</button></div><div class="super-god-buttons" id="superGodButtons"><button class="super-god-btn" onclick="generateRandomProjects(5)">🌌 +5 Random Projects</button><button class="super-god-btn" onclick="chaosMode()">🌀 CHAOS MODE (5s)</button><button class="super-god-btn" onclick="showStats()">📊 Show Stats</button><button class="super-god-btn" onclick="exportData()">💾 Export Data</button><button class="super-god-btn" onclick="importData()">📂 Import Data</button><button class="super-god-btn" onclick="fortuneCookie()">🔮 Fortune Cookie</button><button class="super-god-btn" onclick="shootingStars()">🌠 Shooting Stars</button><button class="super-god-btn" onclick="toggleRainbowTheme()">🌈 Rainbow Theme</button><button class="super-god-btn" onclick="generate100DiceRolls()">🎲 100 Dice Rolls</button></div></div><div class="god-log" id="godLog"><div class="god-log-entry">✨ God mode ready. Type 'help'</div></div></div>
+
+    <div class="angle-button" onclick="openAngleModal()"><span>🤖</span> Angle AI</div>
+
+    <!-- Modals -->
+    <div class="modal-overlay" id="weatherModal"><div class="modal-content"><button class="modal-close" onclick="closeWeatherModal()">&times;</button><div class="weather-app"><h3>🌤️ Weather Compass</h3><div class="weather-input-group"><input type="text" id="weatherCity" class="weather-input" placeholder="Enter city name..." onkeypress="if(event.key==='Enter')getWeather()"><button class="weather-btn" id="weatherBtn" onclick="getWeather()">Get Weather</button></div><div class="weather-result empty" id="weatherResult"><span>Enter a city to see the weather</span></div></div></div></div>
+    <div class="modal-overlay" id="studentModal"><div class="modal-content"><button class="modal-close" onclick="closeStudentModal()">&times;</button><div class="student-app"><h3>👥 Student Flow</h3><div style="max-height:300px; overflow-y:auto; margin-bottom:15px;"><table class="student-table" id="studentTable"><thead><tr><th>Name</th><th>Class</th><th>Grade</th><th></th></tr></thead><tbody id="studentTableBody"></tbody></table></div><div id="emptyStudentMsg" class="empty-students" style="display:none;">No students yet. Add one below.</div><div class="student-input-group"><input type="text" id="studentName" class="student-input" placeholder="Full name"><input type="text" id="studentClass" class="student-input" placeholder="Class (e.g. CS101)"><input type="text" id="studentGrade" class="student-input" placeholder="Grade (e.g. A-)"><button class="student-btn" onclick="addStudent()">Add Student</button></div></div></div></div>
+    <div class="modal-overlay" id="todoModal"><div class="modal-content"><button class="modal-close" onclick="closeTodoModal()">&times;</button><div class="todo-app"><h3>✅ Task Flow</h3><div class="todo-input-group"><input type="text" id="todoInput" class="todo-input" placeholder="Write a task..." onkeypress="if(event.key==='Enter')addTodo()"><button class="todo-btn" onclick="addTodo()">Add Task</button></div><div id="emptyTodoMsg" class="empty-todos">No tasks yet. Add one above.</div><ul class="todo-list" id="todoList"></ul></div></div></div>
+    <div class="modal-overlay" id="calcModal"><div class="modal-content"><button class="modal-close" onclick="closeCalcModal()">&times;</button><div class="calc-app"><h3>🧮 Quick Calc</h3><div class="calc-display" id="calcDisplay">0</div><div class="calc-buttons"><button class="calc-btn clear" onclick="clearCalc()">C</button><button class="calc-btn" onclick="appendCalc('/')">÷</button><button class="calc-btn" onclick="appendCalc('*')">×</button><button class="calc-btn delete" onclick="deleteCalc()">⌫</button><button class="calc-btn" onclick="appendCalc('7')">7</button><button class="calc-btn" onclick="appendCalc('8')">8</button><button class="calc-btn" onclick="appendCalc('9')">9</button><button class="calc-btn operator" onclick="appendCalc('-')">–</button><button class="calc-btn" onclick="appendCalc('4')">4</button><button class="calc-btn" onclick="appendCalc('5')">5</button><button class="calc-btn" onclick="appendCalc('6')">6</button><button class="calc-btn operator" onclick="appendCalc('+')">+</button><button class="calc-btn" onclick="appendCalc('1')">1</button><button class="calc-btn" onclick="appendCalc('2')">2</button><button class="calc-btn" onclick="appendCalc('3')">3</button><button class="calc-btn equals" onclick="calculateCalc()">=</button><button class="calc-btn" onclick="appendCalc('0')">0</button><button class="calc-btn" onclick="appendCalc('.')">.</button></div></div></div></div>
+    <div class="modal-overlay" id="notesModal"><div class="modal-content"><button class="modal-close" onclick="closeNotesModal()">&times;</button><div class="notes-app"><h3>📝 Notes Keeper</h3><div class="notes-input-group"><input type="text" id="noteInput" class="notes-input" placeholder="Write a note..." onkeypress="if(event.key==='Enter')addNote()"><button class="notes-btn" onclick="addNote()">Add Note</button></div><div id="emptyNotesMsg" class="empty-notes">No notes yet. Add one above.</div><ul class="notes-list" id="notesList"></ul></div></div></div>
+    <div class="modal-overlay" id="stopwatchModal"><div class="modal-content"><button class="modal-close" onclick="closeStopwatchModal()">&times;</button><div class="stopwatch-app"><h3>⏱️ Stopwatch</h3><div class="stopwatch-display" id="stopwatchDisplay">00:00.00</div><div class="stopwatch-controls"><button class="stopwatch-btn start" onclick="startStopwatch()">Start</button><button class="stopwatch-btn pause" onclick="pauseStopwatch()">Pause</button><button class="stopwatch-btn reset" onclick="resetStopwatch()">Reset</button><button class="stopwatch-btn" onclick="lapStopwatch()">Lap</button></div><div class="stopwatch-laps" id="stopwatchLaps"></div></div></div></div>
+    <div class="modal-overlay" id="diceModal"><div class="modal-content"><button class="modal-close" onclick="closeDiceModal()">&times;</button><div class="dice-app"><h3>🎲 Dice Roller</h3><div class="dice-container"><div class="dice-icon" id="diceIcon">🎲</div><div class="dice-result" id="diceResult">1</div><button class="dice-btn" onclick="rollDice()">Roll Dice</button><div class="dice-history" id="diceHistory"></div></div></div></div></div>
+    <div class="modal-overlay" id="worldClockModal"><div class="modal-content" style="max-width:650px;"><button class="modal-close" onclick="closeWorldClockModal()">&times;</button><div class="worldclock-app"><h3>🌍 World Clock · Any City</h3><div class="world-clock-search-group"><input type="text" id="worldClockSearch" class="world-clock-search" placeholder="e.g. Tokyo, Paris, New York" onkeypress="if(event.key==='Enter') searchWorldClock()"><button class="world-clock-btn" id="worldClockBtn" onclick="searchWorldClock()">Get Time</button></div><div class="world-clock-suggestions"><span class="world-clock-suggestion-chip" onclick="useWorldClockSuggestion('New York')">🗽 New York</span><span class="world-clock-suggestion-chip" onclick="useWorldClockSuggestion('London')">🇬🇧 London</span><span class="world-clock-suggestion-chip" onclick="useWorldClockSuggestion('Tokyo')">🗼 Tokyo</span><span class="world-clock-suggestion-chip" onclick="useWorldClockSuggestion('Sydney')">🦘 Sydney</span><span class="world-clock-suggestion-chip" onclick="useWorldClockSuggestion('Mumbai')">🇮🇳 Mumbai</span><span class="world-clock-suggestion-chip" onclick="useWorldClockSuggestion('Dubai')">🌆 Dubai</span></div><div class="world-clock-result" id="worldClockResult"><span style="color: rgba(255,255,255,0.5);">Enter a city to see local time</span></div></div></div></div>
+    <div class="modal-overlay" id="angleModal"><div class="modal-content"><button class="modal-close" onclick="closeAngleModal()">&times;</button><div class="angle-app"><div class="angle-header"><h3>🤖 Angle · AI Guide</h3><button class="angle-clear-btn" onclick="clearAngleChat()" title="Clear conversation">🗑️</button><span class="status-dot"></span></div><div class="angle-messages" id="angleMessages"></div><div class="angle-suggestions" id="angleSuggestions"></div><div class="angle-input-group"><input type="text" id="angleInput" class="angle-input" placeholder="Ask Angle about the website..." autocomplete="off" onkeypress="if(event.key==='Enter') sendAngleMessage()"><button class="angle-btn" onclick="sendAngleMessage()">Send</button></div></div></div></div>
+    <div class="modal-overlay" id="authModal"><div class="modal-content"><button class="modal-close" onclick="closeAuthModal()">&times;</button><div class="auth-app"><h3 data-i18n="auth.title">🔐 Sign in / Sign up</h3><div class="auth-switch"><span class="auth-tab active" id="loginTab" onclick="switchAuthTab('login')" data-i18n="auth.loginTab">Login</span><span class="auth-tab" id="signupTab" onclick="switchAuthTab('signup')" data-i18n="auth.signupTab">Signup</span></div><div id="loginForm" class="auth-form"><input type="text" id="loginUsername" class="student-input" placeholder="Username"><input type="password" id="loginPassword" class="student-input" placeholder="Password"><button class="student-btn" onclick="login()" data-i18n="auth.loginBtn">Login</button><p style="color:rgba(255,255,255,0.5); font-size:13px; margin-top:10px;" data-i18n="auth.adminHint">Admin: admin / password123</p></div><div id="signupForm" class="auth-form hidden"><input type="text" id="signupUsername" class="student-input" placeholder="Username"><input type="password" id="signupPassword" class="student-input" placeholder="Password"><button class="student-btn" onclick="signup()" data-i18n="auth.signupBtn">Signup</button></div></div></div></div>
+    <div class="modal-overlay" id="projectMentorModal"><div class="modal-content"><button class="modal-close" onclick="closeProjectMentorModal()">&times;</button><div class="mentor-app"><h3>🧑‍🏫 Project Mentor AI</h3><p style="margin-bottom:20px; color:rgba(255,255,255,0.7);">Tell me your project idea or domain, and I'll suggest tech stack, learning materials, and steps.</p><div class="weather-input-group"><input type="text" id="projectIdea" class="weather-input" placeholder="e.g., e-commerce website, weather app, AI chatbot" onkeypress="if(event.key==='Enter') getProjectGuidance()"><button class="weather-btn" id="mentorBtn" onclick="getProjectGuidance()">Get Guidance</button></div><div class="weather-result empty" id="mentorResult"><span>Enter an idea to get started</span></div></div></div></div>
+    <div class="modal-overlay" id="quoteModal"><div class="modal-content"><button class="modal-close" onclick="closeQuoteModal()">&times;</button><div class="quote-app"><h3>💬 Random Quote</h3><div style="min-height:150px; display:flex; flex-direction:column; justify-content:center; align-items:center; background:rgba(255,255,255,0.03); border-radius:16px; padding:20px; margin-bottom:20px;"><p id="quoteText" style="font-size:18px; font-style:italic; color:#fff;">Click the button for inspiration</p><p id="quoteAuthor" style="margin-top:10px; color:#00fff0;">—</p></div><button class="weather-btn" onclick="fetchNewQuote()" style="width:100%;">Get Random Quote</button></div></div></div>
+    <div class="modal-overlay" id="bmiModal"><div class="modal-content"><button class="modal-close" onclick="closeBmiModal()">&times;</button><div class="bmi-app"><h3>⚖️ BMI Calculator</h3><div class="weather-input-group" style="flex-direction:column;"><input type="number" id="bmiHeight" class="weather-input" placeholder="Height (cm)" step="0.1"><input type="number" id="bmiWeight" class="weather-input" placeholder="Weight (kg)" step="0.1"><button class="weather-btn" onclick="calculateBMI()" style="width:100%;">Calculate BMI</button></div><div class="weather-result empty" id="bmiResult"><span>Enter your height and weight</span></div></div></div></div>
+    <div class="modal-overlay" id="jokeModal"><div class="modal-content"><button class="modal-close" onclick="closeJokeModal()">&times;</button><div class="joke-app"><h3>😂 Random Joke Generator</h3><div class="joke-container" id="jokeContainer"><p class="joke-setup" id="jokeSetup">Click the button for a laugh</p><p class="joke-punchline" id="jokePunchline"></p></div><button class="weather-btn" onclick="fetchNewJoke()" style="width:100%;">Get New Joke</button></div></div></div>
+
+    <script>
+        // ========== I18N ==========
+        const translations = {
+            en: {
+                'nav.home': 'Home','nav.about':'About','nav.skills':'Skills','nav.projects':'Projects','nav.fun':'Fun','nav.contact':'Contact',
+                'hero.title':'Hello, I\'m <span>Hardik Sharma</span> (8thD)','hero.subtitle':'Computer Science Student · Web Artisan · AI Guide Angle · <span style="color:#ffd700;">GOD MODE</span> · <span style="color:magenta;">SUPER GOD</span>',
+                'hero.angleTag':'✦ Meet Angle, your divine AI assistant ✦','hero.contactBtn':'Contact Me','about.title':'About Me',
+                'skills.title':'My Skills','skills.subtitle':'Technologies I wield — click to learn more 🔗','projects.title':'My Projects',
+                'projects.subtitle':'Showcase of my latest work — ask Angle for details!','fun.title':'Fun & Entertainment','fun.subtitle':'Take a break! Explore games, Hindi dubbed anime, and streaming platforms.',
+                'fun.games.title':'Game Show','fun.games.desc':'Play thousands of free online games. Instant fun, no downloads.','fun.games.link1':'Play on Poki →','fun.games.link2':'Anker Games →',
+                'fun.anime.title':'Hindi Dubbed Anime','fun.anime.desc':'Watch anime in Hindi. Two popular platforms:',
+                'fun.movies.title':'Movies & Subscription','fun.movies.desc':'Stream movies and TV shows. Check available platforms.','fun.movies.link1':'Watch on TMOvie →','fun.movies.link2':'Net22 →',
+                'fun.premium.title':'Premium Zone','fun.premium.desc':'🔒 Exclusive tools – admin only or ₹10 unlock.','fun.premium.loginBtn':'Login / Signup','fun.premium.payBtn':'Pay ₹10',
+                'fun.premium.unlockedTitle':'🔓 Super Secret Tool','fun.premium.unlockedDesc':'This is a premium feature. Enjoy! (Admin or paid user)','fun.premium.logout':'Logout',
+                'contact.title':'Get In Touch','contact.subtitle':'Have a project in mind? Let\'s talk.','contact.errorName':'Please enter your name','contact.errorEmail':'Please enter a valid email',
+                'contact.errorMessage':'Message must be at least 10 characters','contact.sendBtn':'Send Message','footer.text':'© 2026 Hardik Sharma · 8thD · Celestial Code · Assisted by Angle AI · <span style="color:#ffd700;">GOD ACTIVE?</span> · <span style="color:magenta;">SUPER GOD?</span>',
+                'user.logout':'Logout','auth.title':'🔐 Sign in / Sign up','auth.loginTab':'Login','auth.signupTab':'Signup','auth.loginBtn':'Login','auth.signupBtn':'Signup','auth.adminHint':'Admin: admin / password123'
+            },
+            hi: {
+                'nav.home':'होम','nav.about':'हमारे बारे में','nav.skills':'कौशल','nav.projects':'परियोजनाएँ','nav.fun':'मनोरंजन','nav.contact':'संपर्क',
+                'hero.title':'नमस्ते, मैं <span>हार्दिक शर्मा</span> (8thD) हूँ','hero.subtitle':'कंप्यूटर विज्ञान के छात्र · वेब कारीगर · AI गाइड Angle · <span style="color:#ffd700;">GOD MODE</span> · <span style="color:magenta;">SUPER GOD</span>',
+                'hero.angleTag':'✦ Angle से मिलें, आपके दिव्य AI सहायक ✦','hero.contactBtn':'संपर्क करें','about.title':'मेरे बारे में',
+                'skills.title':'मेरे कौशल','skills.subtitle':'जिन तकनीकों का मैं उपयोग करता हूँ — अधिक जानने के लिए क्लिक करें 🔗','projects.title':'मेरी परियोजनाएँ',
+                'projects.subtitle':'मेरे नवीनतम काम की झलक — Angle से विवरण पूछें!','fun.title':'मनोरंजन','fun.subtitle':'ब्रेक लें! गेम, हिंदी डब एनीमे और स्ट्रीमिंग प्लेटफॉर्म एक्सप्लोर करें।',
+                'fun.games.title':'गेम शो','fun.games.desc':'हज़ारों मुफ्त ऑनलाइन गेम खेलें। तुरंत मज़ा, कोई डाउनलोड नहीं।','fun.games.link1':'Poki पर खेलें →','fun.games.link2':'Anker Games →',
+                'fun.anime.title':'हिंदी डब एनीमे','fun.anime.desc':'हिंदी में एनीमे देखें। दो लोकप्रिय प्लेटफॉर्म:',
+                'fun.movies.title':'मूवीज़ और सब्सक्रिप्शन','fun.movies.desc':'मूवी और टीवी शो स्ट्रीम करें। उपलब्ध प्लेटफॉर्म देखें।','fun.movies.link1':'TMOvie पर देखें →','fun.movies.link2':'Net22 →',
+                'fun.premium.title':'प्रीमियम ज़ोन','fun.premium.desc':'🔒 विशेष उपकरण – केवल व्यवस्थापक या ₹10 भुगतान पर अनलॉक।','fun.premium.loginBtn':'लॉगिन / साइनअप','fun.premium.payBtn':'₹10 भुगतान करें',
+                'fun.premium.unlockedTitle':'🔓 सुपर सीक्रेट टूल','fun.premium.unlockedDesc':'यह एक प्रीमियम सुविधा है। आनंद लें! (व्यवस्थापक या भुगतानकर्ता)','fun.premium.logout':'लॉगआउट',
+                'contact.title':'संपर्क करें','contact.subtitle':'कोई प्रोजेक्ट है? बात करते हैं।','contact.errorName':'कृपया अपना नाम दर्ज करें','contact.errorEmail':'कृपया एक मान्य ईमेल दर्ज करें',
+                'contact.errorMessage':'संदेश कम से कम 10 अक्षरों का होना चाहिए','contact.sendBtn':'संदेश भेजें','footer.text':'© 2026 हार्दिक शर्मा · 8thD · Celestial Code · Angle AI सहायता प्राप्त · <span style="color:#ffd700;">GOD ACTIVE?</span> · <span style="color:magenta;">SUPER GOD?</span>',
+                'user.logout':'लॉगआउट','auth.title':'🔐 साइन इन / साइन अप','auth.loginTab':'लॉगिन','auth.signupTab':'साइनअप','auth.loginBtn':'लॉगिन','auth.signupBtn':'साइनअप','auth.adminHint':'व्यवस्थापक: admin / password123'
+            }
+        };
+        function changeLanguage(lang) {
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[lang] && translations[lang][key]) {
+                    if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') el.placeholder = translations[lang][key];
+                    else el.innerHTML = translations[lang][key];
+                }
+            });
+            localStorage.setItem('preferredLang', lang);
+        }
+        const savedLang = localStorage.getItem('preferredLang') || 'en';
+        document.getElementById('langSelect').value = savedLang;
+        changeLanguage(savedLang);
+
+        // ========== SKILLS ==========
+        const skillSet = [
+            { name:'HTML', proficiency:92, url:'https://www.w3schools.com/html/' },{ name:'CSS', proficiency:88, url:'https://www.w3schools.com/css/' },{ name:'JavaScript', proficiency:84, url:'https://www.w3schools.com/js/' },{ name:'React', proficiency:78, url:'https://react.dev/' },{ name:'Node.js', proficiency:72, url:'https://nodejs.org/' },{ name:'Python', proficiency:68, url:'https://www.python.org/' },{ name:'Figma', proficiency:82, url:'https://www.figma.com/' },{ name:'TypeScript', proficiency:75, url:'https://www.typescriptlang.org/' },{ name:'Next.js', proficiency:70, url:'https://nextjs.org/' },{ name:'Tailwind CSS', proficiency:80, url:'https://tailwindcss.com/' },{ name:'Git', proficiency:85, url:'https://git-scm.com/' },{ name:'MongoDB', proficiency:65, url:'https://www.mongodb.com/' },{ name:'GraphQL', proficiency:60, url:'https://graphql.org/' },{ name:'Docker', proficiency:55, url:'https://www.docker.com/' },{ name:'AWS', proficiency:50, url:'https://aws.amazon.com/' }
+        ];
+        function renderSkills() {
+            document.getElementById('skillsContainer').innerHTML = skillSet.map(s => `<a class="skill" href="${s.url}" target="_blank" style="--proficiency:${s.proficiency}%">${s.name}</a>`).join('');
+        }
+
+        // ========== PROJECTS ==========
+        let projectList = [
+            { icon:'🌐', title:'Portfolio 8thD', description:'Cosmic, animated portfolio with galaxy background.', tech:['HTML','CSS','JS','Canvas'], action:'link', href:'#home' },
+            { icon:'👥', title:'Student Flow', description:'Live student management – add, view, delete.', tech:['JavaScript','CRUD'], action:'student' },
+            { icon:'🌤️', title:'Weather Compass', description:'Live weather using Open-Meteo API.', tech:['JS','Fetch API'], action:'weather' },
+            { icon:'✅', title:'Task Flow', description:'Simple to‑do list.', tech:['JS','Local State'], action:'todo' },
+            { icon:'🧮', title:'Quick Calc', description:'Elegant calculator.', tech:['JS','Math'], action:'calc' },
+            { icon:'📝', title:'Notes Keeper', description:'Jot down ideas instantly.', tech:['JS'], action:'notes' },
+            { icon:'⏱️', title:'Stopwatch', description:'Precision timer with lap tracking.', tech:['JS','Timers'], action:'stopwatch' },
+            { icon:'🎲', title:'Dice Roller', description:'Roll a standard six-sided die.', tech:['JS','Random'], action:'dice' },
+            { icon:'🌍', title:'World Clock', description:'Enter any city – see local time.', tech:['JS','Geocoding'], action:'worldclock' },
+            { icon:'🧑‍🏫', title:'Project Mentor AI', description:'Get personalized project ideas.', tech:['AI','Guidance'], action:'mentor' },
+            { icon:'💬', title:'Quote Generator', description:'Random inspirational quotes.', tech:['JS','Quotes API'], action:'quote' },
+            { icon:'⚖️', title:'BMI Calculator', description:'Calculate your Body Mass Index.', tech:['JS','Math'], action:'bmi' },
+            { icon:'😂', title:'Joke Generator', description:'Get a random joke to lighten your mood.', tech:['JS','JokeAPI'], action:'joke' }
+        ];
+        function renderProjects() {
+            document.getElementById('projectsContainer').innerHTML = projectList.map(p => {
+                const techTags = p.tech.map(t => `<span class="tech-tag">${t}</span>`).join('');
+                let link = '';
+                if (p.action === 'link') link = `<a href="${p.href}">Open App →</a>`;
+                else if (p.action === 'weather') link = `<button onclick="openWeatherModal()">Open App →</button>`;
+                else if (p.action === 'student') link = `<button onclick="openStudentModal()">Open App →</button>`;
+                else if (p.action === 'todo') link = `<button onclick="openTodoModal()">Open App →</button>`;
+                else if (p.action === 'calc') link = `<button onclick="openCalcModal()">Open App →</button>`;
+                else if (p.action === 'notes') link = `<button onclick="openNotesModal()">Open App →</button>`;
+                else if (p.action === 'stopwatch') link = `<button onclick="openStopwatchModal()">Open App →</button>`;
+                else if (p.action === 'dice') link = `<button onclick="openDiceModal()">Open App →</button>`;
+                else if (p.action === 'worldclock') link = `<button onclick="openWorldClockModal()">Open App →</button>`;
+                else if (p.action === 'mentor') link = `<button onclick="openProjectMentorModal()">Open App →</button>`;
+                else if (p.action === 'quote') link = `<button onclick="openQuoteModal()">Open App →</button>`;
+                else if (p.action === 'bmi') link = `<button onclick="openBmiModal()">Open App →</button>`;
+                else if (p.action === 'joke') link = `<button onclick="openJokeModal()">Open App →</button>`;
+                return `<div class="project-card"><div class="project-icon">${p.icon}</div><h3>${p.title}</h3><p>${p.description}</p><div class="project-tech">${techTags}</div><div class="project-links">${link}</div></div>`;
+            }).join('');
+        }
+
+        // ========== STUDENT MANAGEMENT ==========
+        let students = [{ id:1, name:'Alex Rivera', class:'CS101', grade:'A-' },{ id:2, name:'Jordan Chen', class:'CS202', grade:'B+' },{ id:3, name:'Taylor Kim', class:'DS150', grade:'A' }];
+        let nextId = 4;
+        function renderStudentTable() {
+            const tbody = document.getElementById('studentTableBody');
+            const emptyMsg = document.getElementById('emptyStudentMsg');
+            if (students.length === 0) { tbody.innerHTML = ''; emptyMsg.style.display = 'block'; return; }
+            emptyMsg.style.display = 'none';
+            tbody.innerHTML = students.map(s => `<tr><td>${s.name}</td><td>${s.class}</td><td>${s.grade}</td><td style="text-align:right;"><button class="delete-btn" onclick="deleteStudent(${s.id})">Delete</button></td></tr>`).join('');
+        }
+        window.addStudent = function() {
+            const name = document.getElementById('studentName').value.trim();
+            const className = document.getElementById('studentClass').value.trim();
+            const grade = document.getElementById('studentGrade').value.trim();
+            if (!name || !className || !grade) { showNotification('Please fill all fields', 'error'); return; }
+            students.push({ id: nextId++, name, class: className, grade });
+            document.getElementById('studentName').value = ''; document.getElementById('studentClass').value = ''; document.getElementById('studentGrade').value = '';
+            renderStudentTable();
+            showNotification(`Student "${name}" added`, 'success');
+        };
+        window.deleteStudent = function(id) {
+            students = students.filter(s => s.id !== id);
+            renderStudentTable();
+            showNotification('Student removed', 'success');
+        };
+        window.openStudentModal = function() { renderStudentTable(); studentModal.classList.add('active'); document.body.style.overflow = 'hidden'; };
+        window.closeStudentModal = function() { studentModal.classList.remove('active'); document.body.style.overflow = ''; };
+
+        // ========== WEATHER ==========
+        window.openWeatherModal = function() { weatherModal.classList.add('active'); document.body.style.overflow = 'hidden'; document.getElementById('weatherCity').focus(); };
+        window.closeWeatherModal = function() { weatherModal.classList.remove('active'); document.body.style.overflow = ''; document.getElementById('weatherResult').innerHTML = '<span>Enter a city to see the weather</span>'; document.getElementById('weatherCity').value = ''; };
+        window.getWeather = async function() {
+            const city = document.getElementById('weatherCity').value.trim();
+            const resultDiv = document.getElementById('weatherResult');
+            const btn = document.getElementById('weatherBtn');
+            if (!city) { resultDiv.innerHTML = '<span style="color:#ff006e;">Please enter a city</span>'; return; }
+            btn.disabled = true; btn.textContent = 'Loading...';
+            resultDiv.innerHTML = `<div class="weather-loading"><div class="weather-spinner"></div><span>Fetching weather...</span></div>`;
+            try {
+                const geo = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1`).then(r=>r.json());
+                if (!geo.results || geo.results.length === 0) { resultDiv.innerHTML = `<span style="color:#ff006e;">City "${city}" not found.</span>`; return; }
+                const { latitude, longitude, name, country } = geo.results[0];
+                const weather = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current_weather=true`).then(r=>r.json());
+                const current = weather.current_weather;
+                const codes = { 0:'Clear sky',1:'Mainly clear',2:'Partly cloudy',3:'Overcast',45:'Foggy',48:'Rime fog',51:'Light drizzle',53:'Moderate drizzle',55:'Dense drizzle',61:'Slight rain',63:'Moderate rain',65:'Heavy rain',71:'Slight snow',73:'Moderate snow',75:'Heavy snow',77:'Snow grains',80:'Slight showers',81:'Moderate showers',82:'Violent showers',85:'Slight snow showers',86:'Heavy snow showers',95:'Thunderstorm',96:'Thunderstorm with hail',99:'Heavy hail' };
+                const desc = codes[current.weathercode] || 'Unknown';
+                const icons = { 0:'☀️',1:'🌤️',2:'⛅',3:'☁️',45:'🌫️',48:'🌫️',51:'🌦️',53:'🌦️',55:'🌧️',61:'🌧️',63:'🌧️',65:'🌧️',71:'🌨️',73:'🌨️',75:'❄️',77:'🌨️',80:'🌦️',81:'🌧️',82:'⛈️',85:'🌨️',86:'❄️',95:'⛈️',96:'⛈️',99:'⛈️' };
+                const icon = icons[current.weathercode] || '🌡️';
+                resultDiv.innerHTML = `<div class="weather-city">${icon} ${name}${country?', '+country:''}</div><div class="weather-temp">${Math.round(current.temperature)}°C</div><div class="weather-desc">${desc}</div><div class="weather-details"><div class="weather-detail"><div class="weather-detail-label">Wind</div><div class="weather-detail-value">${current.windspeed} km/h</div></div><div class="weather-detail"><div class="weather-detail-label">Direction</div><div class="weather-detail-value">${current.winddirection}°</div></div></div>`;
+            } catch { resultDiv.innerHTML = '<span style="color:#ff006e;">Weather service error.</span>'; } finally { btn.disabled = false; btn.textContent = 'Get Weather'; }
+        };
+
+        // ========== TO-DO ==========
+        let todos = [{ id:1, text:'Review portfolio design', completed:false },{ id:2, text:'Test weather app', completed:true },{ id:3, text:'Add calculator', completed:false }];
+        let nextTodoId = 4;
+        function renderTodoList() {
+            const list = document.getElementById('todoList');
+            const emptyMsg = document.getElementById('emptyTodoMsg');
+            if (todos.length === 0) { list.innerHTML = ''; emptyMsg.style.display = 'block'; return; }
+            emptyMsg.style.display = 'none';
+            list.innerHTML = todos.map(t => `<li class="todo-item"><span class="todo-text ${t.completed ? 'completed' : ''}">${t.text}</span><div class="todo-actions"><button class="todo-complete" onclick="toggleTodo(${t.id})">${t.completed ? '↩️' : '✅'}</button><button class="todo-delete" onclick="deleteTodo(${t.id})">🗑️</button></div></li>`).join('');
+        }
+        window.addTodo = function() { const text = document.getElementById('todoInput').value.trim(); if (!text) return showNotification('Enter task','error'); todos.push({ id: nextTodoId++, text, completed: false }); document.getElementById('todoInput').value = ''; renderTodoList(); showNotification('Task added','success'); };
+        window.toggleTodo = function(id) { const todo = todos.find(t => t.id === id); if (todo) { todo.completed = !todo.completed; renderTodoList(); } };
+        window.deleteTodo = function(id) { todos = todos.filter(t => t.id !== id); renderTodoList(); showNotification('Task removed','success'); };
+        window.openTodoModal = function() { renderTodoList(); todoModal.classList.add('active'); document.body.style.overflow = 'hidden'; document.getElementById('todoInput').focus(); };
+        window.closeTodoModal = function() { todoModal.classList.remove('active'); document.body.style.overflow = ''; };
+
+        // ========== CALCULATOR ==========
+        let calcValue = '0';
+        function updateCalcDisplay() { document.getElementById('calcDisplay').textContent = calcValue; }
+        window.appendCalc = function(c) { if (calcValue === '0' && c !== '.') calcValue = c; else calcValue += c; updateCalcDisplay(); };
+        window.clearCalc = function() { calcValue = '0'; updateCalcDisplay(); };
+        window.deleteCalc = function() { calcValue = calcValue.length > 1 ? calcValue.slice(0,-1) : '0'; updateCalcDisplay(); };
+        window.calculateCalc = function() { try { let expr = calcValue.replace(/×/g,'*').replace(/÷/g,'/'); if (!/^[0-9+\-*/.() ]+$/.test(expr)) throw new Error(); calcValue = String(eval(expr)); updateCalcDisplay(); } catch { showNotification('Invalid','error'); calcValue='0'; updateCalcDisplay(); } };
+        window.openCalcModal = function() { calcValue='0'; updateCalcDisplay(); calcModal.classList.add('active'); document.body.style.overflow='hidden'; };
+        window.closeCalcModal = function() { calcModal.classList.remove('active'); document.body.style.overflow=''; };
+
+        // ========== NOTES ==========
+        let notes = [{ id:1, text:'Check out the new Dice Roller app!' },{ id:2, text:'Add more interactive demos' }];
+        let nextNoteId = 3;
+        function renderNotes() {
+            const list = document.getElementById('notesList');
+            const emptyMsg = document.getElementById('emptyNotesMsg');
+            if (notes.length === 0) { list.innerHTML = ''; emptyMsg.style.display = 'block'; return; }
+            emptyMsg.style.display = 'none';
+            list.innerHTML = notes.map(n => `<li class="note-item"><span class="note-text">${n.text}</span><button class="note-delete" onclick="deleteNote(${n.id})">Delete</button></li>`).join('');
+        }
+        window.addNote = function() { const text = document.getElementById('noteInput').value.trim(); if (!text) return showNotification('Enter note','error'); notes.push({ id: nextNoteId++, text }); document.getElementById('noteInput').value = ''; renderNotes(); showNotification('Note added','success'); };
+        window.deleteNote = function(id) { notes = notes.filter(n => n.id !== id); renderNotes(); showNotification('Note deleted','success'); };
+        window.openNotesModal = function() { renderNotes(); notesModal.classList.add('active'); document.body.style.overflow='hidden'; document.getElementById('noteInput').focus(); };
+        window.closeNotesModal = function() { notesModal.classList.remove('active'); document.body.style.overflow=''; };
+
+        // ========== STOPWATCH ==========
+        let stopwatchInterval = null, stopwatchTime = 0, stopwatchRunning = false, stopwatchLaps = [];
+        function formatStopwatch(s) { const mins = Math.floor(s/60); const secs = Math.floor(s%60); const cs = Math.floor((s-Math.floor(s))*100); return `${mins.toString().padStart(2,'0')}:${secs.toString().padStart(2,'0')}.${cs.toString().padStart(2,'0')}`; }
+        function updateStopwatchDisplay() { document.getElementById('stopwatchDisplay').textContent = formatStopwatch(stopwatchTime); }
+        function renderStopwatchLaps() { document.getElementById('stopwatchLaps').innerHTML = stopwatchLaps.map((l,i)=>`<div class="lap-item">Lap ${i+1}: ${formatStopwatch(l)}</div>`).join(''); }
+        window.startStopwatch = function() { if (stopwatchRunning) return; stopwatchRunning = true; const start = Date.now() - stopwatchTime*1000; stopwatchInterval = setInterval(()=>{ stopwatchTime = (Date.now()-start)/1000; updateStopwatchDisplay(); },10); };
+        window.pauseStopwatch = function() { if (stopwatchRunning) { clearInterval(stopwatchInterval); stopwatchRunning = false; } };
+        window.resetStopwatch = function() { pauseStopwatch(); stopwatchTime=0; stopwatchLaps=[]; updateStopwatchDisplay(); renderStopwatchLaps(); };
+        window.lapStopwatch = function() { if (stopwatchRunning) { stopwatchLaps.push(stopwatchTime); renderStopwatchLaps(); } };
+        window.openStopwatchModal = function() { stopwatchModal.classList.add('active'); document.body.style.overflow='hidden'; };
+        window.closeStopwatchModal = function() { pauseStopwatch(); stopwatchModal.classList.remove('active'); document.body.style.overflow=''; };
+
+        // ========== DICE ==========
+        let diceHistory = [];
+        window.rollDice = function() {
+            const icon = document.getElementById('diceIcon');
+            icon.classList.add('rolling');
+            setTimeout(() => {
+                const r = Math.floor(Math.random()*6)+1;
+                document.getElementById('diceResult').textContent = r;
+                icon.textContent = ['⚀','⚁','⚂','⚃','⚄','⚅'][r-1];
+                icon.classList.remove('rolling');
+                diceHistory.unshift(r);
+                if (diceHistory.length > 6) diceHistory.pop();
+                document.getElementById('diceHistory').innerHTML = diceHistory.map(n => `<span class="dice-history-item">${n}</span>`).join('');
+            }, 300);
+        };
+        window.openDiceModal = function() { diceModal.classList.add('active'); document.body.style.overflow='hidden'; };
+        window.closeDiceModal = function() { diceModal.classList.remove('active'); document.body.style.overflow=''; };
+
+        // ========== WORLD CLOCK ==========
+        let worldClockInterval = null;
+        window.useWorldClockSuggestion = function(c) { document.getElementById('worldClockSearch').value = c; searchWorldClock(); };
+        window.searchWorldClock = async function() {
+            const city = document.getElementById('worldClockSearch').value.trim();
+            const resDiv = document.getElementById('worldClockResult');
+            const btn = document.getElementById('worldClockBtn');
+            if (!city) { resDiv.innerHTML = '<span class="world-clock-error">Please enter a city</span>'; return; }
+            btn.disabled = true; btn.textContent = 'Searching...';
+            resDiv.innerHTML = `<div class="weather-loading"><div class="weather-spinner"></div><span>Fetching time...</span></div>`;
+            try {
+                const geo = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1`).then(r=>r.json());
+                if (!geo.results || geo.results.length === 0) { resDiv.innerHTML = `<span class="world-clock-error">City "${city}" not found.</span>`; return; }
+                const { name, country, timezone } = geo.results[0];
+                if (!timezone) { resDiv.innerHTML = `<span class="world-clock-error">Timezone not available.</span>`; return; }
+                const now = new Date();
+                const timeStr = now.toLocaleString('en-US', { timeZone: timezone, hour:'2-digit', minute:'2-digit', second:'2-digit', hour12:true });
+                const dateStr = now.toLocaleString('en-US', { timeZone: timezone, year:'numeric', month:'long', day:'numeric', weekday:'long' });
+                resDiv.innerHTML = `<div class="world-clock-city">${name}${country?', '+country:''}</div><div class="world-clock-time">${timeStr}</div><div class="world-clock-date">${dateStr}</div><div class="world-clock-tz">${timezone}</div>`;
+                if (worldClockInterval) clearInterval(worldClockInterval);
+                worldClockInterval = setInterval(() => {
+                    if (!worldClockModal.classList.contains('active')) { clearInterval(worldClockInterval); return; }
+                    const n = new Date();
+                    const t = n.toLocaleString('en-US', { timeZone: timezone, hour:'2-digit', minute:'2-digit', second:'2-digit', hour12:true });
+                    const d = n.toLocaleString('en-US', { timeZone: timezone, year:'numeric', month:'long', day:'numeric', weekday:'long' });
+                    const cityEl = resDiv.querySelector('.world-clock-city');
+                    if (cityEl && cityEl.textContent.includes(name)) {
+                        resDiv.querySelector('.world-clock-time').textContent = t;
+                        resDiv.querySelector('.world-clock-date').textContent = d;
+                    } else clearInterval(worldClockInterval);
+                }, 1000);
+            } catch { resDiv.innerHTML = '<span class="world-clock-error">Error fetching time.</span>'; } finally { btn.disabled = false; btn.textContent = 'Get Time'; }
+        };
+        window.openWorldClockModal = function() { worldClockModal.classList.add('active'); document.body.style.overflow='hidden'; document.getElementById('worldClockSearch').focus(); document.getElementById('worldClockResult').innerHTML = '<span style="color:rgba(255,255,255,0.5);">Enter a city to see local time</span>'; if (worldClockInterval) clearInterval(worldClockInterval); };
+        window.closeWorldClockModal = function() { worldClockModal.classList.remove('active'); document.body.style.overflow=''; if (worldClockInterval) { clearInterval(worldClockInterval); worldClockInterval = null; } };
+
+        // ========== ENHANCED ANGLE AI ==========
+        let angleMessages = JSON.parse(localStorage.getItem('angleChat')) || [{ sender:'angle', text:'✨ Hello, I\'m Angle, your divine AI guide. I can answer questions about Hardik, his skills, projects, or help you open any app. How can I assist?' }];
+        let angleContext = [];
+        const suggestionsList = ['What can you do?','Tell me about Hardik','Show skills','Open Weather app','Open Student Flow','How to contact?','What is Super God Mode?'];
+        function showTypingIndicator() { const c = document.getElementById('angleMessages'); const d = document.createElement('div'); d.className = 'angle-message angle'; d.id = 'typing-indicator'; d.innerHTML = '<div class="typing-indicator"><span></span><span></span><span></span></div>'; c.appendChild(d); c.scrollTop = c.scrollHeight; }
+        function removeTypingIndicator() { const i = document.getElementById('typing-indicator'); if (i) i.remove(); }
+        function renderAngleMessages() { const c = document.getElementById('angleMessages'); c.innerHTML = angleMessages.map(m => `<div class="angle-message ${m.sender}"><div class="message-bubble">${m.text}</div></div>`).join(''); c.scrollTop = c.scrollHeight; localStorage.setItem('angleChat', JSON.stringify(angleMessages)); }
+        function renderAngleSuggestions() { document.getElementById('angleSuggestions').innerHTML = suggestionsList.map(s => `<span class="angle-suggestion-chip" onclick="useSuggestion('${s.replace(/'/g,"\\'")}')">${s}</span>`).join(''); }
+        window.useSuggestion = function(t) { document.getElementById('angleInput').value = t; sendAngleMessage(); };
+        window.clearAngleChat = function() { angleMessages = [{ sender:'angle', text:'✨ Chat cleared. How can I help you?' }]; renderAngleMessages(); localStorage.removeItem('angleChat'); };
+        window.sendAngleMessage = function() {
+            const input = document.getElementById('angleInput');
+            const userText = input.value.trim();
+            if (!userText) return;
+            angleMessages.push({ sender:'user', text:userText });
+            renderAngleMessages();
+            input.value = '';
+            angleContext.push({ role:'user', content:userText }); if (angleContext.length>6) angleContext.shift();
+            showTypingIndicator();
+            setTimeout(() => {
+                removeTypingIndicator();
+                let response = getAngleResponse(userText);
+                if (superGodMode) response = '🕉️ [SUPER GOD] ' + response;
+                else if (godMode) response = '⚡ [GOD MODE] ' + response;
+                angleMessages.push({ sender:'angle', text:response });
+                angleContext.push({ role:'assistant', content:response }); if (angleContext.length>6) angleContext.shift();
+                renderAngleMessages();
+                updateSuggestionsBasedOnContext(userText);
+            }, 600 + Math.random()*400);
+        };
+        function getAngleResponse(msg) {
+            const m = msg.toLowerCase().trim();
+            if (m.match(/^(hi|hello|hey|greetings|namaste|hola)/i)) return "Hello! I'm Angle. How can I help you today? You can ask about Hardik's skills, projects, or tell me to open an app.";
+            if (m.includes('how are you')) return "I'm functioning at cosmic capacity, thank you! Ready to assist you.";
+            if (m.includes('thank')) return "You're welcome! Feel free to ask anything else.";
+            if (m.includes('who is hardik')||m.includes('about hardik')||m.includes('tell me about hardik')) return "Hardik Sharma is a computer science student and the creator of 8thD. He builds cosmic web experiences with a focus on interactive design and AI integration. He's skilled in modern web technologies and loves pushing creative boundaries.";
+            if (m.includes('what is 8thd')||m.includes('about 8thd')) return "8thD is Hardik's personal brand – a cosmic collective of code, art, and AI. It represents his philosophy: 'Code is the canvas, the cosmos is the limit.'";
+            if (m.includes('skill')||m.includes('technolog')||m.includes('stack')) return "Hardik's core skills include HTML, CSS, JavaScript, React, Node.js, Python, Figma, TypeScript, Next.js, Tailwind, Git, MongoDB, GraphQL, Docker, and AWS. You can click on any skill badge in the Skills section to learn more.";
+            if (m.includes('project')||m.includes('showcase')||m.includes('what have you built')) return "We have many projects! You can see them in the Projects section. They include a Weather app, Student Manager, To-Do list, Calculator, Notes, Stopwatch, Dice Roller, World Clock, Project Mentor AI, Quote Generator, BMI Calculator, and a Joke Generator. Just say 'Open [app name]' to launch one.";
+            if (m.includes('open weather')||m.includes('launch weather')) { openWeatherModal(); return "🌤️ Opening Weather Compass. You can search for any city."; }
+            if (m.includes('open student')||m.includes('student flow')) { openStudentModal(); return "👥 Student Flow opened. You can add, view, and delete students."; }
+            if (m.includes('open todo')||m.includes('task flow')) { openTodoModal(); return "✅ Task Flow activated. Add your tasks!"; }
+            if (m.includes('open calc')||m.includes('calculator')) { openCalcModal(); return "🧮 Quick Calc ready."; }
+            if (m.includes('open notes')||m.includes('notes keeper')) { openNotesModal(); return "📝 Notes Keeper opened."; }
+            if (m.includes('open stopwatch')) { openStopwatchModal(); return "⏱️ Stopwatch ready. Start, pause, lap."; }
+            if (m.includes('open dice')||m.includes('dice roller')) { openDiceModal(); return "🎲 Dice Roller! Click to roll."; }
+            if (m.includes('open world clock')) { openWorldClockModal(); return "🌍 World Clock opened. Enter any city to see local time."; }
+            if (m.includes('open mentor')||m.includes('project mentor')) { openProjectMentorModal(); return "🧑‍🏫 Project Mentor AI opened. Tell me your project idea for guidance."; }
+            if (m.includes('open quote')||m.includes('quote generator')) { openQuoteModal(); return "💬 Opening Quote Generator. Get inspired!"; }
+            if (m.includes('open bmi')||m.includes('bmi calculator')) { openBmiModal(); return "⚖️ Opening BMI Calculator."; }
+            if (m.includes('open joke')||m.includes('joke generator')) { openJokeModal(); return "😂 Opening Joke Generator. Enjoy!"; }
+            if (m.includes('fun')||m.includes('game')||m.includes('anime')||m.includes('movie')) return "Check out the Fun & Entertainment section! There are links to free games, Hindi dubbed anime, and streaming platforms. You can also try the Joke Generator for a laugh.";
+            if (m.includes('contact')||m.includes('email')||m.includes('get in touch')) return "You can use the contact form at the bottom of the page. Hardik usually replies within 24 hours.";
+            if (m.includes('god mode')||m.includes('super god')) {
+                if (!godMode) return "God Mode is a special state that unlocks the Divine Console with bulk actions and cosmic powers. Click the 'ACTIVATE GOD MODE' button at the bottom right. Once activated, you can ascend to Super God Mode for even more features!";
+                else if (!superGodMode) return "You're in God Mode! Now you can use the Divine Console. Type 'help' in the console for commands. To ascend further, click 'ASCEND TO SUPER GOD' in the console.";
+                else return "🕉️ You are in Super God Mode! You have access to chaos mode, stats, export, import, fortune cookies, shooting stars, rainbow theme, and more. Explore the Super God buttons in the console.";
+            }
+            if (m.includes('help')||m.includes('what can you do')||m.includes('capabilities')) return "I can:\n- Answer questions about Hardik, his skills, and projects.\n- Open any app (say 'Open Weather' etc.).\n- Explain God Modes.\n- Provide project guidance via the Mentor AI.\n- Tell you about the fun section.\n- And more! Just ask.";
+            return "I'm not sure I understand. You can ask me about Hardik's skills, projects, open an app, or say 'help' to see what I can do.";
+        }
+        function updateSuggestionsBasedOnContext(userMsg) {
+            const s = document.getElementById('angleSuggestions');
+            if (userMsg.includes('project')) {
+                s.innerHTML = ['Tell me more about projects','Open Weather app','Open Student Flow','What tech stack do you use?'].map(s => `<span class="angle-suggestion-chip" onclick="useSuggestion('${s}')">${s}</span>`).join('');
+            } else if (userMsg.includes('skill')) {
+                s.innerHTML = ['Show HTML skill','Tell me about React','What is your strongest skill?','Open skills section'].map(s => `<span class="angle-suggestion-chip" onclick="useSuggestion('${s}')">${s}</span>`).join('');
+            } else renderAngleSuggestions();
+        }
+        window.openAngleModal = function() { renderAngleMessages(); renderAngleSuggestions(); angleModal.classList.add('active'); document.body.style.overflow='hidden'; document.getElementById('angleInput').focus(); };
+        window.closeAngleModal = function() { angleModal.classList.remove('active'); document.body.style.overflow=''; };
+
+        // ========== ENHANCED PROJECT MENTOR AI ==========
+        window.getProjectGuidance = function() {
+            const idea = document.getElementById('projectIdea').value.trim();
+            const resultDiv = document.getElementById('mentorResult');
+            const btn = document.getElementById('mentorBtn');
+            if (!idea) { resultDiv.innerHTML = '<span style="color:#ff006e;">Please describe your project idea.</span>'; return; }
+            btn.disabled = true; btn.textContent = 'Thinking...';
+            resultDiv.innerHTML = `<div class="weather-loading"><div class="weather-spinner"></div><span>Generating guidance...</span></div>`;
+            setTimeout(() => {
+                const lower = idea.toLowerCase();
+                const createGuidance = (title, stack, steps, resources) => `
+                    <div style="text-align:left;"><h4 style="color:#00fff0; margin-bottom:10px;">${title}</h4><p><strong>📚 Recommended Tech Stack:</strong> ${stack}</p><p><strong>📝 Step-by-Step Plan:</strong></p><ol style="padding-left:20px; margin-bottom:15px;">${steps.map(s=>`<li>${s}</li>`).join('')}</ol><p><strong>🔗 Learning Resources:</strong></p><ul style="list-style:disc; padding-left:20px;">${resources.map(r=>`<li><a href="${r.url}" target="_blank" style="color:#00fff0;">${r.name}</a> – ${r.desc}</li>`).join('')}</ul><p style="margin-top:15px;">💡 <em>Need more details? Just ask Angle!</em></p></div>
+                `;
+                let response = '';
+                if (lower.includes('ecommerce')||lower.includes('e-commerce')||lower.includes('shop')||lower.includes('store')) {
+                    response = createGuidance('🛒 E-Commerce Platform','React (Next.js) for frontend, Node.js + Express for backend, MongoDB or PostgreSQL for database, Stripe or Razorpay for payments, Tailwind CSS for styling.',['Define features: product listing, cart, checkout, user auth, payment gateway.','Design UI/UX with Figma (optional) then implement with React/Next.js.','Set up backend API with Node.js and Express; connect to database.','Integrate Stripe for payments; test with sandbox.','Deploy frontend on Vercel/Netlify, backend on Heroku/Railway.'],[{name:'Next.js Docs',url:'https://nextjs.org/docs',desc:'Official documentation'},{name:'Node.js + Express',url:'https://expressjs.com/',desc:'Fast web framework'},{name:'Stripe API',url:'https://stripe.com/docs',desc:'Payment integration'},{name:'MongoDB University',url:'https://university.mongodb.com/',desc:'Free courses'}]);
+                } else if (lower.includes('weather')||lower.includes('forecast')) {
+                    response = createGuidance('☀️ Weather App','HTML, CSS, JavaScript (vanilla or React), OpenWeatherMap or Open-Meteo API, optional geolocation.',['Create a simple UI with input field and display area.','Fetch weather data from API using Fetch (async/await).','Handle errors and loading states.','Add geolocation to get current location weather.','Enhance with icons and additional details (humidity, wind).'],[{name:'Open-Meteo API',url:'https://open-meteo.com/',desc:'Free weather API'},{name:'MDN Fetch API',url:'https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API',desc:'Guide to using Fetch'},{name:'Geolocation API',url:'https://developer.mozilla.org/en-US/docs/Web/API/Geolocation_API',desc:'Get user location'}]);
+                } else if (lower.includes('chatbot')||lower.includes('ai bot')||lower.includes('assistant')) {
+                    response = createGuidance('🤖 AI Chatbot','Frontend: React/Next.js. Backend: Node.js + Express. AI: OpenAI API or free alternatives like Cohere, or a simple rule-based system.',['Design chat interface with message bubbles.','Set up backend endpoint to handle messages.','Integrate OpenAI API (or use a library like `openai`).','Manage conversation context (send previous messages).','Deploy and test.'],[{name:'OpenAI API Docs',url:'https://platform.openai.com/docs/',desc:'Official API reference'},{name:'OpenAI Node Library',url:'https://www.npmjs.com/package/openai',desc:'NPM package'},{name:'Building a Chatbot with React',url:'https://www.freecodecamp.org/news/how-to-build-a-chatbot-with-react/',desc:'FreeCodeCamp tutorial'}]);
+                } else if (lower.includes('portfolio')||lower.includes('personal website')) {
+                    response = createGuidance('🌟 Portfolio Website','HTML, CSS, JavaScript (or React for dynamic). Host on GitHub Pages, Netlify, or Vercel.',['Plan sections: hero, about, skills, projects, contact.','Design layout (you can use Figma or start coding).','Implement responsive design with CSS Flex/Grid.','Add interactivity (smooth scroll, modals, etc.).','Deploy and share your URL.'],[{name:'freeCodeCamp Responsive Web Design',url:'https://www.freecodecamp.org/learn/',desc:'Learn HTML/CSS'},{name:'MDN Getting Started',url:'https://developer.mozilla.org/en-US/docs/Learn/Getting_started_with_the_web',desc:'Basics'},{name:'GitHub Pages',url:'https://pages.github.com/',desc:'Free hosting'}]);
+                } else if (lower.includes('todo')||lower.includes('to-do')||lower.includes('task')) {
+                    response = createGuidance('✅ To-Do List App','HTML, CSS, JavaScript. Optionally use React or Vue for practice.',['Create UI: input field, add button, list of tasks.','Implement add task, mark complete, delete functions.','Store tasks in array and render dynamically.','Add local storage to persist tasks.','Enhance with filters (all, active, completed).'],[{name:'JavaScript Tutorial',url:'https://www.w3schools.com/js/',desc:'Basics'},{name:'LocalStorage Guide',url:'https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage',desc:'MDN documentation'}]);
+                } else {
+                    response = createGuidance('🔧 General Project Guidance','Start with HTML, CSS, and JavaScript. For more complex apps, consider a framework like React or Vue. Backend can be Node.js + Express, and database MongoDB or Firebase.',['Define your project scope and features.','Sketch a rough design.','Set up your development environment.','Build a minimal viable product (MVP).','Iterate and add features.'],[{name:'The Odin Project',url:'https://www.theodinproject.com/',desc:'Full-stack curriculum'},{name:'freeCodeCamp',url:'https://www.freecodecamp.org/',desc:'Interactive learning'},{name:'MDN Web Docs',url:'https://developer.mozilla.org/',desc:'Comprehensive resource'}]);
+                }
+                response += `<p style="margin-top:20px;"><button class="angle-suggestion-chip" onclick="document.getElementById('projectIdea').value='Tell me more about ${idea}'; getProjectGuidance();">🔍 More details</button></p>`;
+                resultDiv.innerHTML = response;
+                btn.disabled = false; btn.textContent = 'Get Guidance';
+            }, 800);
+        };
+
+        // ========== INDIA CLOCK ==========
+        function updateIndiaClock() {
+            const c = document.getElementById('indiaClock');
+            if (!c) return;
+            const now = new Date();
+            const t = now.toLocaleString('en-IN', { timeZone:'Asia/Kolkata', hour:'2-digit', minute:'2-digit', second:'2-digit', hour12:true });
+            const d = now.toLocaleString('en-IN', { timeZone:'Asia/Kolkata', weekday:'short', day:'numeric', month:'short' });
+            c.innerHTML = `🇮🇳 ${t} <span>${d} IST</span>`;
+        }
+        setInterval(updateIndiaClock, 1000);
+        updateIndiaClock();
+
+        // ========== NOTIFICATION ==========
+        function showNotification(msg, type='success') {
+            const n = document.createElement('div'); n.className = `notification ${type}`; n.textContent = msg;
+            document.body.appendChild(n); setTimeout(() => n.classList.add('show'), 10);
+            setTimeout(() => { n.classList.remove('show'); setTimeout(() => n.remove(), 400); }, 4500);
+        }
+
+        // ========== RECENT MESSAGES ==========
+        let recentMessages = JSON.parse(localStorage.getItem('recentMessages')) || [];
+        function renderRecentMessages() {
+            const list = document.getElementById('recentMessagesList');
+            list.innerHTML = recentMessages.slice(-5).reverse().map(m => `<li><span>${m.name} – ${m.subject}</span> <button onclick="deleteRecentMessage('${m.id}')">✖</button></li>`).join('');
+        }
+        window.deleteRecentMessage = function(id) { recentMessages = recentMessages.filter(m => m.id !== id); localStorage.setItem('recentMessages', JSON.stringify(recentMessages)); renderRecentMessages(); };
+        window.clearRecentMessages = function() { recentMessages = []; localStorage.setItem('recentMessages', JSON.stringify(recentMessages)); renderRecentMessages(); };
+        renderRecentMessages();
+
+        // ========== CONTACT FORM ==========
+        function validateEmail(e) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e); }
+        function showInputError(id, show) { document.getElementById(id).closest('.input-group').classList.toggle('error', show); }
+        document.getElementById('contactForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            document.querySelectorAll('.input-group').forEach(g => g.classList.remove('error'));
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const subject = document.getElementById('subject').value.trim();
+            const message = document.getElementById('message').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            let hasError = false;
+            if (!name) { showInputError('name', true); hasError = true; }
+            if (!email || !validateEmail(email)) { showInputError('email', true); hasError = true; }
+            if (!subject) { document.getElementById('subject').closest('.input-group').classList.add('error'); hasError = true; }
+            if (!message || message.length < 10) { showInputError('message', true); hasError = true; }
+            if (hasError) return;
+            const newMsg = { id: Date.now().toString(), name, email, subject, phone, message, date: new Date().toLocaleString() };
+            recentMessages.push(newMsg);
+            localStorage.setItem('recentMessages', JSON.stringify(recentMessages));
+            renderRecentMessages();
+            const reply = { id: Date.now().toString() + 'reply', name: 'Hardik Sharma', subject: 'RE: ' + subject, message: 'Thanks for reaching out! I\'ll get back to you within 24h.', date: new Date().toLocaleString() };
+            recentMessages.push(reply);
+            localStorage.setItem('recentMessages', JSON.stringify(recentMessages));
+            renderRecentMessages();
+            const btn = document.getElementById('submitBtn');
+            btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> Sending...';
+            setTimeout(() => { btn.disabled = false; btn.textContent = 'Send Message'; showNotification('✨ Message sent! Hardik will reply soon.', 'success'); contactForm.reset(); }, 800);
+        });
+
+        // ========== JOKE MODAL ==========
+        window.openJokeModal = function() { document.getElementById('jokeModal').classList.add('active'); document.body.style.overflow='hidden'; fetchNewJoke(); };
+        window.closeJokeModal = function() { document.getElementById('jokeModal').classList.remove('active'); document.body.style.overflow=''; };
+        window.fetchNewJoke = async function() {
+            const s = document.getElementById('jokeSetup'), p = document.getElementById('jokePunchline');
+            s.textContent = 'Loading...'; p.textContent = '';
+            try { const r = await fetch('https://v2.jokeapi.dev/joke/Any?type=twopart&safe-mode'); const d = await r.json(); if (d.type === 'twopart') { s.textContent = d.setup; p.textContent = d.delivery; } else s.textContent = d.joke || 'No joke found'; } catch { s.textContent = 'Could not fetch joke. Try again.'; }
+        };
+
+        // ========== OTHER MODAL FUNCTIONS ==========
+        window.closeQuoteModal = function() { quoteModal.classList.remove('active'); document.body.style.overflow=''; };
+        window.closeBmiModal = function() { bmiModal.classList.remove('active'); document.body.style.overflow=''; };
+        window.closeProjectMentorModal = function() { projectMentorModal.classList.remove('active'); document.body.style.overflow=''; };
+        window.closeAuthModal = function() { authModal.classList.remove('active'); document.body.style.overflow=''; };
+
+        // ========== GOD MODE ==========
+        let godMode = false, superGodMode = false, godConsoleMinimized = false;
+        window.toggleGodMode = function() { godMode = !godMode; document.body.classList.toggle('god-mode', godMode); document.getElementById('godModeToggle').innerHTML = godMode ? '<span style="font-size:20px;">🕉️</span> DEACTIVATE GOD MODE' : '<span style="font-size:20px;">⚡</span> ACTIVATE GOD MODE'; logGodMessage(godMode ? '🔥 GOD MODE ACTIVATED.' : '🌙 God mode deactivated.'); updateModeSwitches(); };
+        window.toggleSuperGodMode = function() { if (!godMode) { showNotification('Activate God Mode first!', 'error'); return; } superGodMode = !superGodMode; document.body.classList.toggle('super-god-mode', superGodMode); logGodMessage(superGodMode ? '🌈 SUPER GOD MODE ACTIVE.' : '🌙 Super God mode deactivated.'); showNotification(superGodMode ? 'SUPER GOD MODE ENGAGED' : 'Super God mode off', 'success'); updateModeSwitches(); };
+        function logGodMessage(m) { const log = document.getElementById('godLog'); const e = document.createElement('div'); e.className = 'god-log-entry'; e.textContent = '> ' + new Date().toLocaleTimeString() + ' : ' + m; log.appendChild(e); log.scrollTop = log.scrollHeight; }
+        window.toggleGodModeFromSwitch = toggleGodMode;
+        window.toggleSuperGodModeFromSwitch = toggleSuperGodMode;
+        function updateModeSwitches() { document.getElementById('godModeSwitch').classList.toggle('active', godMode); document.getElementById('superGodModeSwitch').classList.toggle('active', superGodMode); }
+        window.minimizeGodConsole = function() { godConsoleMinimized = !godConsoleMinimized; document.getElementById('godConsole').classList.toggle('minimized', godConsoleMinimized); logGodMessage(godConsoleMinimized ? '📦 Console minimized' : '📦 Console restored'); };
+        window.closeGodConsole = toggleGodMode;
+
+        // ========== QUOTE & BMI ==========
+        window.fetchNewQuote = async function() {
+            const q = document.getElementById('quoteText'), a = document.getElementById('quoteAuthor');
+            try { const r = await fetch('https://dummyjson.com/quotes/random'); const d = await r.json(); q.textContent = `"${d.quote}"`; a.textContent = `— ${d.author}`; } catch { q.textContent = 'Stay cosmic!'; a.textContent = '— 8thD'; }
+        };
+        window.calculateBMI = function() {
+            const h = parseFloat(document.getElementById('bmiHeight').value), w = parseFloat(document.getElementById('bmiWeight').value), r = document.getElementById('bmiResult');
+            if (isNaN(h)||isNaN(w)||h<=0||w<=0) { r.innerHTML = '<span style="color:#ff006e;">Invalid input</span>'; return; }
+            const bmi = w / ((h/100)*(h/100)); let cat = bmi<18.5?'Underweight':bmi<25?'Normal':bmi<30?'Overweight':'Obese';
+            r.innerHTML = `<div class="weather-city">Your BMI</div><div class="weather-temp">${bmi.toFixed(1)}</div><div class="weather-desc">${cat}</div>`;
+        };
+
+        // ========== GOD COMMANDS (placeholders) ==========
+        window.generate100Students = function() { for (let i=0;i<100;i++) students.push({id:nextId++,name:'Divine '+i,class:'GOD',grade:'S'}); renderStudentTable(); logGodMessage('100 students added'); };
+        window.generate50Todos = function() { for (let i=0;i<50;i++) todos.push({id:nextTodoId++,text:'Divine task '+i,completed:false}); renderTodoList(); logGodMessage('50 todos added'); };
+        window.generate20Notes = function() { for (let i=0;i<20;i++) notes.push({id:nextNoteId++,text:'Divine note '+i}); renderNotes(); logGodMessage('20 notes added'); };
+        window.resetAllData = function() { students = []; todos = []; notes = []; diceHistory = []; nextId=1; nextTodoId=1; nextNoteId=1; renderStudentTable(); renderTodoList(); renderNotes(); document.getElementById('diceHistory').innerHTML = ''; logGodMessage('All data reset'); };
+        window.godBlessWeather = function() { openWeatherModal(); document.getElementById('weatherCity').value = 'Olympus'; setTimeout(getWeather,100); };
+        window.generateRandomProjects = function(n) { for (let i=0;i<n;i++) projectList.push({icon:'🌌',title:'Random '+i,description:'Divine',tech:['JS'],action:'link',href:'#'}); renderProjects(); logGodMessage(`${n} projects added`); };
+        window.chaosMode = function() { logGodMessage('Chaos mode (simulated)'); };
+        window.showStats = function() { logGodMessage(`Stats: ${students.length} students, ${todos.length} todos, ${notes.length} notes`); };
+        window.exportData = function() { alert('Export simulated'); };
+        window.importData = function() { alert('Import simulated'); };
+        window.fortuneCookie = function() { logGodMessage('🔮 You will build something great.'); };
+        window.shootingStars = function() { window._shootingStars = true; setTimeout(()=>window._shootingStars=false,10000); };
+        window.toggleRainbowTheme = function() { logGodMessage('Rainbow theme toggled'); };
+        window.generate100DiceRolls = function() { for (let i=0;i<100;i++) diceHistory.push(Math.floor(Math.random()*6)+1); document.getElementById('diceHistory').innerHTML = diceHistory.slice(-20).map(n=>`<span class="dice-history-item">${n}</span>`).join(''); logGodMessage('100 dice rolls'); };
+        window.executeGodCommand = function() {
+            const cmd = document.getElementById('godCommand').value.trim().toLowerCase();
+            if (!cmd) return;
+            logGodMessage('Executing: '+cmd);
+            if (cmd.includes('students100')) generate100Students();
+            else if (cmd.includes('tasks50')) generate50Todos();
+            else if (cmd.includes('notes20')) generate20Notes();
+            else if (cmd.includes('reset')) resetAllData();
+            else if (cmd.includes('weather')) godBlessWeather();
+            else if (cmd.includes('projects5')) generateRandomProjects(5);
+            else if (cmd==='chaos') chaosMode();
+            else if (cmd==='stats') showStats();
+            else if (cmd==='export') exportData();
+            else if (cmd==='import') importData();
+            else if (cmd==='fortune') fortuneCookie();
+            else if (cmd==='stars') shootingStars();
+            else if (cmd==='rainbow') toggleRainbowTheme();
+            else if (cmd==='dice100') generate100DiceRolls();
+            else if (cmd==='clear') document.getElementById('godLog').innerHTML = '<div class="god-log-entry">✨ Console cleared.</div>';
+            else logGodMessage('Unknown command. Try help');
+            document.getElementById('godCommand').value = '';
+        };
+
+        // ========== AUTH & PREMIUM ==========
+        let currentUser = null, premiumUnlocked = false;
+        const users = JSON.parse(localStorage.getItem('users')) || {};
+        if (localStorage.getItem('premiumUnlocked') === 'true') { premiumUnlocked = true; document.getElementById('premiumLinks').style.display = 'none'; document.getElementById('premiumContent').style.display = 'block'; }
+        window.openAuthModal = function() { authModal.classList.add('active'); document.body.style.overflow='hidden'; };
+        window.switchAuthTab = function(t) { document.getElementById('loginTab').classList.toggle('active', t==='login'); document.getElementById('signupTab').classList.toggle('active', t==='signup'); document.getElementById('loginForm').classList.toggle('hidden', t!=='login'); document.getElementById('signupForm').classList.toggle('hidden', t!=='signup'); };
+        window.login = function() {
+            const u = document.getElementById('loginUsername').value.trim(), p = document.getElementById('loginPassword').value.trim();
+            if (u === 'admin' && p === 'password123') { showNotification('Admin logged in', 'success'); closeAuthModal(); if (!premiumUnlocked) { premiumUnlocked = true; document.getElementById('premiumLinks').style.display = 'none'; document.getElementById('premiumContent').style.display = 'block'; } return; }
+            if (users[u] && users[u] === p) { showNotification('Logged in', 'success'); closeAuthModal(); } else showNotification('Invalid credentials', 'error');
+        };
+        window.signup = function() {
+            const u = document.getElementById('signupUsername').value.trim(), p = document.getElementById('signupPassword').value.trim();
+            if (!u || !p) { showNotification('Please fill all fields', 'error'); return; }
+            if (users[u]) { showNotification('Username already exists', 'error'); return; }
+            users[u] = p; localStorage.setItem('users', JSON.stringify(users)); showNotification('Account created', 'success'); closeAuthModal();
+        };
+        window.logout = function() { showNotification('Logged out', 'success'); };
+        window.payTenRupees = function() { if (!currentUser) { showNotification('Please login first', 'error'); openAuthModal(); return; } showNotification('✅ Payment successful! Premium unlocked.', 'success'); premiumUnlocked = true; localStorage.setItem('premiumUnlocked','true'); document.getElementById('premiumLinks').style.display = 'none'; document.getElementById('premiumContent').style.display = 'block'; };
+
+        // ========== INIT ==========
+        renderSkills(); renderProjects(); renderStudentTable(); renderTodoList(); renderNotes();
+
+        // Modal click out close
+        const modals = [weatherModal, studentModal, todoModal, calcModal, notesModal, stopwatchModal, diceModal, worldClockModal, angleModal, authModal, projectMentorModal, quoteModal, bmiModal, document.getElementById('jokeModal')];
+        modals.forEach(m => m.addEventListener('click', e => { if (e.target === m) { if (m === weatherModal) closeWeatherModal(); else if (m === studentModal) closeStudentModal(); else if (m === todoModal) closeTodoModal(); else if (m === calcModal) closeCalcModal(); else if (m === notesModal) closeNotesModal(); else if (m === stopwatchModal) closeStopwatchModal(); else if (m === diceModal) closeDiceModal(); else if (m === worldClockModal) closeWorldClockModal(); else if (m === angleModal) closeAngleModal(); else if (m === authModal) closeAuthModal(); else if (m === projectMentorModal) closeProjectMentorModal(); else if (m === quoteModal) closeQuoteModal(); else if (m === bmiModal) closeBmiModal(); else if (m.id === 'jokeModal') closeJokeModal(); } }));
+
+        // Galaxy canvas
+        const canvas = document.getElementById('galaxyCanvas'), ctx = canvas.getContext('2d');
+        let width, height, stars = [];
+        function resize() { width = canvas.width = window.innerWidth; height = canvas.height = window.innerHeight; }
+        function initStars() { stars = []; for (let i=0;i<380;i++) stars.push({ x:Math.random()*width, y:Math.random()*height, size:Math.random()*2.2+0.8, speed:Math.random()*0.3+0.1, opacity:Math.random()*0.7+0.3, twinkleSpeed:Math.random()*0.02+0.005, twinklePhase:Math.random()*Math.PI*2 }); }
+        function draw() {
+            ctx.clearRect(0,0,width,height);
+            const grad = ctx.createRadialGradient(width/2,height/2,0,width/2,height/2,Math.max(width,height));
+            grad.addColorStop(0,'rgba(20,10,40,0.25)'); grad.addColorStop(0.6,'rgba(10,5,25,0.15)'); grad.addColorStop(1,'rgba(0,0,0,0)');
+            ctx.fillStyle = grad; ctx.fillRect(0,0,width,height);
+            stars.forEach(s => {
+                s.twinklePhase += s.twinkleSpeed;
+                const t = Math.sin(s.twinklePhase)*0.3+0.7;
+                const o = s.opacity * t;
+                ctx.beginPath(); ctx.arc(s.x,s.y,s.size,0,Math.PI*2);
+                if (superGodMode) ctx.fillStyle = `hsla(${(Date.now()*0.01+s.x)%360},100%,70%,${o})`;
+                else if (godMode) ctx.fillStyle = `rgba(255,215,0,${o})`;
+                else ctx.fillStyle = `rgba(255,255,255,${o})`;
+                ctx.fill();
+                if (s.size > 1.4) {
+                    ctx.beginPath(); ctx.arc(s.x,s.y,s.size*2,0,Math.PI*2);
+                    const glow = ctx.createRadialGradient(s.x,s.y,0,s.x,s.y,s.size*2);
+                    if (superGodMode) glow.addColorStop(0, `hsla(${(Date.now()*0.01)%360},100%,70%,${o*0.3})`);
+                    else if (godMode) glow.addColorStop(0, `rgba(255,215,0,${o*0.3})`);
+                    else glow.addColorStop(0, `rgba(0,255,240,${o*0.2})`);
+                    glow.addColorStop(1,'rgba(0,0,0,0)'); ctx.fillStyle = glow; ctx.fill();
+                }
+                s.y -= s.speed; if (s.y < 0) { s.y = height; s.x = Math.random()*width; }
+            });
+            requestAnimationFrame(draw);
+        }
+        window.addEventListener('resize', () => { resize(); initStars(); });
+        resize(); initStars(); draw();
+
+        // Fade observer
+        const fadeObserver = new IntersectionObserver(entries => entries.forEach(e => e.isIntersecting && e.target.classList.add('visible')), { threshold:0.1 });
+        document.querySelectorAll('.fade-in').forEach(el => fadeObserver.observe(el));
+
+        // Navbar scroll
+        window.addEventListener('scroll', () => document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50));
+
+        // Easter egg
+        window._godSeq = '';
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') { modals.forEach(m => { if (m.classList.contains('active')) m.querySelector('.modal-close')?.click(); }); }
+            if (e.key === 'g') window._godSeq = 'g';
+            else if (e.key === 'o') { if (window._godSeq === 'g') window._godSeq = 'go'; else window._godSeq = ''; }
+            else if (e.key === 'd') { if (window._godSeq === 'go') { if (!godMode) toggleGodMode(); } window._godSeq = ''; }
+            else if (e.key === 's') { if (window._godSeq === 'god') { if (godMode && !superGodMode) toggleSuperGodMode(); } window._godSeq = ''; }
+            else window._godSeq = '';
+        });
+    </script>
+</body>
+</html>
